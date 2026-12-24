@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181513" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="솜인형 공장 소통">
+<meta name="description" content="중국 솜인형(棉花娃娃) 제작·대행 소통을 위한 원탭 복사 상용구 106선과 공장 용어 사전 72선">
+<title>솜인형 공장 소통 도구 · 상용구 &amp; 용어장</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-2: #F3ECE2;
+    --surface-3: #E9DFD2;
+    --ink: #241E1A;
+    --ink-muted: #6E6056;
+    --ink-faint: #9B8E82;
+    --line: #E6DDD1;
+    --accent: #C85A32;
+    --accent-soft: #FCECE5;
+    --on-accent: #FFFFFF;
+    --ok: #23744A;
+    --ok-soft: #E4F4EC;
+    --star: #D98A00;
+    --star-soft: #FEF3D9;
+    --danger: #C23333;
+    --danger-soft: #FDEAEA;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow-float: 0 12px 32px rgba(36, 30, 26, 0.16);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171412;
+      --surface: #221E1B;
+      --surface-2: #2E2824;
+      --surface-3: #3B342E;
+      --ink: #F5EEE8;
+      --ink-muted: #B8AAA0;
+      --ink-faint: #84776D;
+      --line: #3C342E;
+      --accent: #EB7F58;
+      --accent-soft: rgba(235, 127, 88, 0.18);
+      --on-accent: #171412;
+      --ok: #59C48E;
+      --ok-soft: rgba(89, 196, 142, 0.18);
+      --star: #F4B942;
+      --star-soft: rgba(244, 185, 66, 0.16);
+      --danger: #F07373;
+      --danger-soft: rgba(240, 115, 115, 0.18);
+      --shadow-float: 0 12px 34px rgba(0, 0, 0, 0.48);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  body {
+    min-height: 100dvh;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 18px 16px 28px;
+  }
+
+  /* Header */
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 4px 2px 14px;
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  .hero-sub {
+    margin: 5px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 6px 11px;
+    border-radius: 999px;
+  }
+
+  /* Main Tabs */
+  .seg-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--surface-2);
+    padding: 5px;
+    border-radius: 15px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+
+  .seg-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    min-height: 44px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: transform 110ms ease-out, background 140ms ease-out, color 140ms ease-out;
+  }
+  .seg-btn:active { transform: scale(.97); }
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    margin-bottom: 12px;
+  }
+
+  /* Quick Variable Filler Bar */
+  .vars-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  .vars-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+
+  .vars-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .vars-hint {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .vars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .var-field label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin: 0 0 4px 2px;
+  }
+
+  .var-input {
+    width: 100%;
+    min-height: 40px;
+    border: 0;
+    outline: none;
+    background: var(--surface-2);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 0 10px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .var-input:focus { box-shadow: 0 0 0 2px var(--accent); }
+
+  /* Search & Toolbar */
+  .search-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+
+  .text-field {
+    width: 100%;
+    min-height: 46px;
+    border: 0;
+    outline: none;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+  }
+  .text-field.in-card { background: var(--surface-2); }
+  .text-field::placeholder { color: var(--ink-faint); }
+  .text-field:focus { box-shadow: 0 0 0 2px var(--accent); }
+
+  .input-box {
+    width: 100%;
+    min-height: 92px;
+    resize: vertical;
+    border: 0;
+    outline: none;
+    background: var(--surface-2);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 13px 14px;
+    border-radius: var(--radius-sm);
+  }
+  .input-box:focus { box-shadow: 0 0 0 2px var(--accent); }
+
+  .add-btn {
+    appearance: none;
+    border: 0;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 110ms ease-out;
+  }
+  .add-btn:active { transform: scale(.96); }
+
+  /* Category Scroll Strip */
+  .chip-strip-wrap {
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px 12px;
+    padding: 0 16px;
+  }
+  .chip-strip-wrap::-webkit-scrollbar { display: none; }
+
+  .chip-strip {
+    display: flex;
+    gap: 7px;
+    width: max-content;
+  }
+
+  .cat-chip {
+    appearance: none;
+    border: 0;
+    background: var(--surface);
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 40px;
+    padding: 0 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 110ms ease-out, background 140ms ease-out, color 140ms ease-out;
+  }
+  .cat-chip:active { transform: scale(.96); }
+  .cat-chip.active {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .cat-chip.star-chip.active {
+    background: var(--star);
+    color: #FFFFFF;
+  }
+
+  .result-count {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin: 0 2px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Toggle Switch Button */
+  .mini-toggle {
+    appearance: none;
+    border: 0;
+    background: var(--surface);
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .mini-toggle.on {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* Phrase Cards Grid */
+  .phrase-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  @media (min-width: 680px) {
+    .phrase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .glossary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
+  @media (min-width: 1040px) {
+    .phrase-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .glossary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  }
+
+  .p-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    transition: background 150ms ease-out, border-color 150ms ease-out;
+  }
+  .p-card.flash { background: var(--ok-soft); border-color: var(--ok); }
+
+  .p-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .p-tools { display: flex; gap: 2px; margin: -4px -6px -4px 0; }
+  .p-cat {
+    font-size: 11px; font-weight: 700; color: var(--ink-muted);
+    background: var(--surface-2); padding: 3px 8px; border-radius: 999px;
+  }
+  .p-ko { font-size: 15px; font-weight: 800; line-height: 1.4; cursor: pointer; }
+  .p-zh {
+    font-size: 16px; line-height: 1.55; cursor: pointer;
+    background: var(--surface-2); border-radius: 10px; padding: 9px 11px;
+    user-select: text; -webkit-user-select: text;
+  }
+  .var-hl { color: var(--accent); font-weight: 800; }
+
+  .opt-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opt-row + .opt-row { margin-top: -2px; }
+  .opt-btn {
+    appearance: none; background: transparent; color: var(--ink-muted);
+    border: 1px solid var(--line); border-radius: 999px;
+    font: inherit; font-size: 13px; font-weight: 700;
+    min-height: 38px; padding: 0 13px; cursor: pointer;
+  }
+  .opt-btn.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+  .copy-btn {
+    appearance: none; border: 0; margin-top: auto; width: 100%; min-height: 44px;
+    border-radius: 11px; background: var(--accent-soft); color: var(--accent);
+    font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+    transition: transform 110ms ease-out;
+  }
+  .copy-btn:active { transform: scale(.97); }
+  .p-card.flash .copy-btn { background: var(--ok); color: #FFFFFF; }
+
+  .icon-act {
+    appearance: none; border: 0; background: transparent; color: var(--ink-faint);
+    width: 40px; height: 40px; border-radius: 10px; cursor: pointer;
+    font-size: 18px; display: grid; place-items: center;
+  }
+  .icon-act:active { transform: scale(.88); }
+  .icon-act.starred { color: var(--star); background: var(--star-soft); }
+  .icon-act.del:hover { color: var(--danger); background: var(--danger-soft); }
+
+  /* Glossary Grid */
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .g-card {
+    appearance: none;
+    border: 0;
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 15px;
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 58px;
+    font: inherit;
+    transition: transform 110ms ease-out, background 140ms ease-out;
+  }
+  .g-card:active { transform: scale(.98); }
+  .g-card.flash { background: var(--ok-soft); }
+
+  .g-left { min-width: 0; flex: 1; }
+  .g-ko { font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+  .g-note { font-size: 12px; color: var(--ink-muted); margin-top: 3px; line-height: 1.35; }
+  .g-right { text-align: right; flex-shrink: 0; }
+  .g-zh {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--accent);
+    white-space: nowrap;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .g-card.flash .g-zh { color: var(--ok); }
+  .g-read { font-size: 11.5px; color: var(--ink-faint); margin-top: 2px; }
+
+  /* External free translator handoff (zero AI/API) */
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .btn-main {
+    appearance: none;
+    border: 0;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    flex: 1;
+    min-width: 120px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 110ms ease-out;
+  }
+  .btn-main:active { transform: scale(.97); }
+
+  .btn-sub {
+    appearance: none;
+    border: 0;
+    background: var(--surface-2);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    flex: 1;
+    min-width: 110px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 110ms ease-out;
+  }
+  .btn-sub:active { transform: scale(.97); }
+
+  .btn-danger {
+    appearance: none;
+    border: 0;
+    background: var(--danger-soft);
+    color: var(--danger);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    min-height: 44px;
+    padding: 0 15px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .section-title {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .tip-list {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+  .tip-list b { color: var(--ink); }
+
+  .empty-box {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--ink-muted);
+    font-size: 14px;
+    background: var(--surface);
+    border-radius: 16px;
+    line-height: 1.55;
+  }
+
+  /* Modal */
+  .modal-back {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 60;
+  }
+  .modal-back.open { display: flex; }
+
+  .modal-sheet {
+    width: 100%;
+    max-width: 540px;
+    background: var(--surface);
+    border-radius: 24px 24px 0 0;
+    padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+    box-shadow: var(--shadow-float);
+  }
+  @media (min-width: 600px) {
+    .modal-back { align-items: center; }
+    .modal-sheet { border-radius: 22px; }
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .modal-title { margin: 0; font-size: 17px; font-weight: 800; }
+
+  .field-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin: 11px 2px 5px;
+  }
+
+  .notice-err {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--danger-soft);
+    color: var(--danger);
+    font-size: 13px;
+    display: none;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(26px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-float);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 160ms ease-out, opacity 160ms ease-out;
+    z-index: 90;
+    white-space: nowrap;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-faint);
+    line-height: 1.55;
+  }
+
+  /* Responsive polish */
+  .wrap { max-width: 1160px; padding: 16px max(14px, env(safe-area-inset-right)) 28px max(14px, env(safe-area-inset-left)); }
+  .seg-bar { top: calc(6px + env(safe-area-inset-top)); }
+  .var-input, .text-field, .input-box { font-size: 16px; }   /* iOS 자동 확대 방지 */
+  .var-field { min-width: 0; }
+  .var-input { min-height: 44px; }
+  .mini-toggle, .cat-chip { min-height: 40px; }
+  .result-count > span { min-width: 0; }
+  .result-count .mini-toggle { flex-shrink: 0; white-space: nowrap; }
+  .chip-strip-wrap { margin-left: -14px; margin-right: -14px; padding: 0 14px; }
+  .g-zh { white-space: normal; }
+  .g-right { flex-shrink: 1; max-width: 50%; }
+  .modal-sheet { max-height: 90dvh; overflow-y: auto; }
+  .toast { white-space: normal; width: max-content; text-align: center; }
+  @media (max-width: 380px) {
+    .hero-title { font-size: 21px; }
+    .vars-hint { display: none; }
+    .seg-btn { font-size: 13px; }
+    .search-row .add-btn { padding: 0 12px; }
+  }
+  @media (min-width: 680px) {
+    .chip-strip-wrap { overflow: visible; margin-left: 0; margin-right: 0; padding: 0; }
+    .chip-strip { width: auto; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1 class="hero-title">솜인형 공장 소통 도구</h1>
+      <p class="hero-sub">위챗·타오바오 공장 소통용 중국어 상용구 &amp; 용어장 · 탭 한 번으로 바로 복사</p>
+    </div>
+    <div class="hero-stats">
+      <span class="stat-pill" id="statPhrases">상용구 106개</span>
+      <span class="stat-pill" id="statGlossary">용어 72개</span>
+    </div>
+  </header>
+
+  <nav class="seg-bar" role="tablist">
+    <button class="seg-btn active" data-tab="phrases" role="tab" aria-selected="true">상용구 복사</button>
+    <button class="seg-btn" data-tab="glossary" role="tab" aria-selected="false">용어 사전</button>
+    <button class="seg-btn" data-tab="tools" role="tab" aria-selected="false">번역·백업</button>
+  </nav>
+
+  <!-- TAB 1: PHRASES -->
+  <section class="panel active" id="panel-phrases">
+    <div class="vars-card">
+      <div class="vars-head">
+        <span class="vars-title">문장 자동 대입 (선택)</span>
+        <span class="vars-hint">바꾸면 상용구 안에 바로 들어가요</span>
+      </div>
+      <div class="vars-grid">
+        <div class="var-field">
+          <label for="varSize">크기</label>
+          <input id="varSize" class="var-input" type="text" placeholder="20cm" value="20cm">
+        </div>
+        <div class="var-field">
+          <label for="varQty">수량</label>
+          <input id="varQty" class="var-input" type="text" placeholder="1" value="1">
+        </div>
+        <div class="var-field">
+          <label for="varDays">제작일수</label>
+          <input id="varDays" class="var-input" type="text" placeholder="30" value="30">
+        </div>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <input id="phraseSearch" class="text-field" type="search" placeholder="상용구 검색 (예: 전자면피, 송장, 합배송, 수정, 환불)">
+      <button class="add-btn" id="openAddBtn" type="button">+ 추가</button>
+    </div>
+
+    <div class="chip-strip-wrap">
+      <div class="chip-strip" id="phraseCatStrip"></div>
+    </div>
+
+    <div class="result-count">
+      <span id="phraseCountText">전체 106개 · 빨간 부분은 바꿀 수 있어요</span>
+      <button type="button" class="mini-toggle" id="resetSearchBtn" style="display:none">검색 지우기</button>
+    </div>
+
+    <div class="phrase-grid" id="phraseGrid"></div>
+  </section>
+
+  <!-- TAB 2: GLOSSARY -->
+  <section class="panel" id="panel-glossary">
+    <div class="search-row">
+      <input id="glossarySearch" class="text-field" type="search" placeholder="한국어·중국어·발음 검색 (예: 뼈대, 보아, 따후오, 电子面皮)">
+    </div>
+
+    <div class="chip-strip-wrap">
+      <div class="chip-strip" id="glossaryCatStrip"></div>
+    </div>
+
+    <div class="result-count">
+      <span id="glossaryCountText">전체 72개 · 누르면 중국어 용어만 복사</span>
+      <button type="button" class="mini-toggle on" id="pronToggleBtn">발음 보기 ON</button>
+    </div>
+
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </section>
+
+  <!-- TAB 3: EXTERNAL TRANSLATE & BACKUP -->
+  <section class="panel" id="panel-tools">
+    <div class="card">
+      <h2 class="section-title">상용구에 없는 문장 빠르게 번역하기</h2>
+      <p class="desc">서버비·AI 비용 없이 파파고나 구글 번역으로 바로 넘겨서 번역할 수 있어요. 핵심 용어(전자면피, 원단번호 등)는 아래 용어 사전에 있는 한자를 먼저 붙여 넣어 돌리면 훨씬 정확해요.</p>
+      <label class="field-label" for="freeText">번역할 한국어 또는 중국어</label>
+      <textarea id="freeText" class="input-box" placeholder="예: 앞머리는 5mm 원단으로 해주시고, 왼쪽 귀 안쪽 회색 하트는 자수로 넣어 주세요."></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn-main" id="openPapagoKoZh">파파고 한→중 열기</button>
+        <button type="button" class="btn-sub" id="openGoogleKoZh">구글 한→중 열기</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-sub" id="openPapagoZhKo">파파고 중→한 열기</button>
+        <button type="button" class="btn-sub" id="openGoogleZhKo">구글 중→한 열기</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">내 상용구·즐겨찾기 백업</h2>
+      <p class="desc">저장한 상용구와 즐겨찾기는 이 기기 브라우저에 보관돼요. 폰을 바꾸거나 공유할 때 파일로 내보내거나 불러올 수 있어요.</p>
+      <div class="btn-row">
+        <button type="button" class="btn-main" id="exportBtn">백업 파일 저장 (JSON)</button>
+        <label class="btn-sub" style="cursor:pointer;">
+          백업 불러오기
+          <input type="file" id="importInput" accept=".json,application/json" style="display:none">
+        </label>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-danger" id="resetDataBtn">내 상용구·즐겨찾기 초기화</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">공장 소통 실전 꿀팁</h2>
+      <ul class="tip-list">
+        <li><b>30일 제작기간</b>은 공장마다 <b>자연일(自然日)</b>인지 <b>영업일(工作日)</b>인지 꼭 먼저 물어보세요.</li>
+        <li><b>전자면피(电子面皮)</b>는 자수 기계 돌리기 전에 꼭 먼저 받아 확인해야 실수가 없어요.</li>
+        <li>수정 요청할 때는 글로만 적기보다 <b>사진 위에 동그라미·화살표</b>를 그려 같이 보내면 10배 빨라요.</li>
+        <li><b>크롬·사파리 → 홈 화면에 추가</b> 해 두면 위챗 옆에 앱처럼 꺼내 쓸 수 있어요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    솜인형(棉花娃娃) 공장 소통용 단일 웹앱 · 서버/외부 전송 없음<br>
+    공장마다 자주 쓰는 표현에 차이가 있을 수 있으니 참고용으로 활용해 주세요.
+  </footer>
+</div>
+
+<!-- Add Custom Phrase Modal -->
+<div class="modal-back" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 class="modal-title" id="addTitle">내 상용구 추가</h3>
+      <button type="button" class="mini-toggle" id="closeAddBtn" style="min-height:40px;padding:0 14px;">닫기</button>
+    </div>
+    <label class="field-label" for="newKo">한국어 설명 (버튼 제목)</label>
+    <input id="newKo" class="text-field in-card" type="text" placeholder="예: 50cm 아이 귀 배색 다시 확인해 주세요">
+    <label class="field-label" for="newZh">복사될 중국어 문장</label>
+    <textarea id="newZh" class="input-box" placeholder="예: 麻烦再确认一下这只50cm娃娃的耳朵配色，谢谢！"></textarea>
+    <p class="desc" style="font-size:12px;margin-top:6px;">문장에 <b>{size}</b>, <b>{qty}</b>, <b>{days}</b>를 쓰면 상단 입력칸 값이 자동으로 들어가요.<br><b>[5mm毛绒|兔毛]</b>처럼 쓰면 눌러서 고를 수 있어요. 한국어 칸에도 같은 순서·개수로 쓰면 버튼이 한국어로 보여요.</p>
+    <div class="notice-err" id="addErr"></div>
+    <div class="btn-row" style="margin-top:14px;">
+      <button type="button" class="btn-main" id="saveCustomBtn">상용구 버튼 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fallback Copy Modal (if browser blocks clipboard) -->
+<div class="modal-back" id="copyModal" role="dialog" aria-modal="true" aria-labelledby="copyTitle">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 class="modal-title" id="copyTitle">길게 눌러 복사하세요</h3>
+      <button type="button" class="mini-toggle" id="closeCopyBtn" style="min-height:40px;padding:0 14px;">닫기</button>
+    </div>
+    <p class="desc" id="copyKoPreview" style="margin-bottom:8px;"></p>
+    <textarea id="copyTextArea" class="input-box" readonly style="font-size:17px;font-weight:600;"></textarea>
+    <p class="desc" style="font-size:12px;margin-top:8px;">전체 선택된 상태라 길게 누르기 → 복사만 탭하면 돼요.</p>
+  </div>
+</div>
+
+<!-- Reset Confirm Modal -->
+<div class="modal-back" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 class="modal-title" id="resetTitle">저장한 데이터를 지울까요?</h3>
+      <button type="button" class="mini-toggle" id="closeResetBtn" style="min-height:40px;padding:0 14px;">취소</button>
+    </div>
+    <p class="desc">내가 추가한 상용구와 즐겨찾기(★)가 모두 지워집니다. 기본 상용구와 용어장은 그대로 남아요.</p>
+    <div class="btn-row" style="margin-top:16px;">
+      <button type="button" class="btn-sub" id="cancelResetBtn">그대로 두기</button>
+      <button type="button" class="btn-danger" id="confirmResetBtn" style="flex:1;min-height:46px;">초기화</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  /* =====================================================================
+   *  106 Authentic Cotton Doll (棉花娃娃) WeChat Phrases
+   *  Placeholders: {size} -> 20cm, {qty} -> 1, {days} -> 30
+   * ===================================================================== */
+  const BUILTIN_PHRASES = [
+    // 인사·첫문의 (10)
+    { id: 'p001', cat: '인사·첫문의', ko: '안녕하세요, 인형 제작 문의드립니다', zh: '您好，想咨询一下定制棉花娃娃！' },
+    { id: 'p002', cat: '인사·첫문의', ko: '이 도안으로 {size} {qty}체 제작 가능할까요?', zh: '请问这个稿图可以做{qty}只{size}的娃娃吗？' },
+    { id: 'p003', cat: '인사·첫문의', ko: '단품(1체) 샘플만 제작도 가능한가요?', zh: '请问可以只做一只打样（私生）吗？' },
+    { id: 'p004', cat: '인사·첫문의', ko: '최소 주문 수량(MOQ)이 몇 개인가요?', zh: '请问大货起订量（MOQ）是多少只呢？' },
+    { id: 'p005', cat: '인사·첫문의', ko: '{size} 제작 단가표(가격표) 볼 수 있을까요?', zh: '请问可以看一下{size}的报价单吗？谢谢！' },
+    { id: 'p006', cat: '인사·첫문의', ko: '최근에 만드신 실물 샘플 사진 보여주세요', zh: '麻烦发几张您家最近的打样实拍图参考一下，谢谢！' },
+    { id: 'p007', cat: '인사·첫문의', ko: '주문 넣었습니다, 확인 부탁드려요', zh: '已经下单了，麻烦您帮我核对一下订单信息，谢谢！' },
+    { id: 'p008', cat: '인사·첫문의', ko: '확인 후 시간 되실 때 답장 부탁드려요', zh: '麻烦您确认后方便时回复一下，谢谢！' },
+    { id: 'p009', cat: '인사·첫문의', ko: '늦은 시간에 연락드려 죄송합니다', zh: '不好意思这么晚打扰您，明天方便再回复也可以的！' },
+    { id: 'p010', cat: '인사·첫문의', ko: '감사합니다, 수고 많으셨어요!', zh: '谢谢，辛苦啦！' },
+
+    // 도안·원단색상 (12)
+    { id: 'p011', cat: '도안·원단색상', ko: '도안과 원단번호 전달드립니다', zh: '我把稿图和面料色号发给您，麻烦查收！' },
+    { id: 'p012', cat: '도안·원단색상', ko: '원단 색상표(컬러칩) 사진 보내 주세요', zh: '麻烦发一下您家目前有的面料色卡照片，谢谢！' },
+    { id: 'p013', cat: '도안·원단색상', ko: '[피부용|머리용|피부·머리용] 원단 추천해 주실 수 있나요?', zh: '[肤色|头发|肤色和头发]的布料您有推荐的色号吗？' },
+    { id: 'p014', cat: '도안·원단색상', ko: '1mm 보아 원단으로 제작 부탁드려요', zh: '身体和脸部麻烦用1mm水晶超柔面料制作，谢谢！' },
+    { id: 'p015', cat: '도안·원단색상', ko: '머리는 [5mm 원단|토끼털 원단]으로 해 주세요', zh: '头发麻烦用[5mm毛绒|兔毛]面料，谢谢！' },
+    { id: 'p016', cat: '도안·원단색상', ko: '지정한 원단 품절이면 비슷한 색 추천해 주세요', zh: '如果我选的色号缺货，麻烦推荐几个相近的颜色！' },
+    { id: 'p017', cat: '도안·원단색상', ko: '비슷한 원단 색들 나란히 찍은 사진 부탁드려요', zh: '麻烦把这几个相近色号的布料放一起拍张对比图给我看看！' },
+    { id: 'p018', cat: '도안·원단색상', ko: '앞면·뒷면·측면 도안 추가로 보냅니다', zh: '我补充发一下正面、背面和侧面的稿图。' },
+    { id: 'p019', cat: '도안·원단색상', ko: '앞귀 안쪽과 뒷귀 색상이 다릅니다, 유의해 주세요', zh: '请注意一下前耳内侧和后耳背面的配色不一样哦！' },
+    { id: 'p020', cat: '도안·원단색상', ko: '도안이 좌우 비대칭이니 반전되지 않게 해 주세요', zh: '稿图是左右不对称的，请一定按原图方向做，不要做反了！' },
+    { id: 'p021', cat: '도안·원단색상', ko: '몸통 배·주둥이·꼬리 끝은 흰색 배색이에요 (번호는 도안 표기)', zh: '肚子、口鼻区和尾巴尖需要拼接白色（具体色号见标注）。' },
+    { id: 'p022', cat: '도안·원단색상', ko: '이 무늬는 자수 대신 [프린팅|아플리케]로 가능한가요?', zh: '这个花纹请问可以改成[印花|贴布绣]吗？' },
+
+    // 전자면피·자수 (12)
+    { id: 'p023', cat: '전자면피·자수', ko: '제작 전 전자면피 반드시 먼저 보내 주세요!', zh: '开始制作前，麻烦一定先发我确认电子面皮，谢谢！' },
+    { id: 'p024', cat: '전자면피·자수', ko: '전자면피는 언제쯤 받아볼 수 있을까요?', zh: '请问电子面皮大概什么时候能做好发我呢？' },
+    { id: 'p025', cat: '전자면피·자수', ko: '전자면피 확인했습니다, 이대로 진행해 주세요', zh: '电子面皮确认没问题，可以按这个开始制作！' },
+    { id: 'p026', cat: '전자면피·자수', ko: '전자면피 수정 요청드립니다 (사진 참고)', zh: '麻烦按我标出来的图片修改一下电子面皮，谢谢！' },
+    { id: 'p027', cat: '전자면피·자수', ko: '눈 크기를 조금 더 [크게|작게] 조정해 주세요', zh: '麻烦把眼睛稍微[放大|缩小]一点点。' },
+    { id: 'p028', cat: '전자면피·자수', ko: '양쪽 눈 간격을 조금 [좁혀|넓혀] 주세요', zh: '麻烦把两只眼睛的间距稍微[拉近|拉宽]一点。' },
+    { id: 'p029', cat: '전자면피·자수', ko: '눈 하이라이트(반짝이) 위치와 크기 수정해 주세요', zh: '麻烦调整一下眼睛高光的位置和大小。' },
+    { id: 'p030', cat: '전자면피·자수', ko: '코와 입 크기를 작고 귀엽게 다듬어 주세요', zh: '麻烦把鼻子和嘴巴再做小一点、圆润可爱一点。' },
+    { id: 'p031', cat: '전자면피·자수', ko: '눈 위·아래 점 개수와 위치 다시 확인해 주세요', zh: '请再核对一下眼周痣的数量和左右位置，谢谢！' },
+    { id: 'p032', cat: '전자면피·자수', ko: '귀 안쪽 [하트|무늬]는 자수로 넣어 주세요', zh: '耳朵内侧的[心形|图案]请用绣花工艺做，谢谢！' },
+    { id: 'p033', cat: '전자면피·자수', ko: '자수 실 색상을 더 [밝은|진한] 톤으로 바꿔 주세요', zh: '麻烦把绣线颜色换成再[浅|深]一点的色调。' },
+    { id: 'p034', cat: '전자면피·자수', ko: '실제 자수 실 색상표 사진도 같이 볼 수 있을까요?', zh: '请问可以拍一下实际选用的绣线颜色给我确认吗？' },
+
+    // 샘플·1차/2차수정 (12)
+    { id: 'p035', cat: '샘플·1차/2차수정', ko: '샘플 완성 사진(정면·측면·뒷면) 보내 주세요', zh: '麻烦发一下样板的正面、侧面、背面实拍图，谢谢！' },
+    { id: 'p036', cat: '샘플·1차/2차수정', ko: '위에서 찍은 사진이랑 짧은 영상도 볼 수 있을까요?', zh: '请问方便再拍一张俯拍图和一小段视频给我看看吗？' },
+    { id: 'p037', cat: '샘플·1차/2차수정', ko: '색감 확인용으로 자연광에서 한 장 찍어 주세요', zh: '我想核对一下颜色，麻烦在自然光下再拍一张，谢谢！' },
+    { id: 'p038', cat: '샘플·1차/2차수정', ko: '1차 샘플 피드백 정리해서 보냅니다', zh: '我把一版样的修改意见整理好发给您，麻烦查看！' },
+    { id: 'p039', cat: '샘플·1차/2차수정', ko: '얼굴 자수가 도안이랑 조금 달라요', zh: '脸部绣花和稿图有一点差异，麻烦对照再调整一下。' },
+    { id: 'p040', cat: '샘플·1차/2차수정', ko: '얼굴을 좀 더 통통하고 동그랗게 잡아 주세요', zh: '麻烦把脸型做得再饱满、圆润一点。' },
+    { id: 'p041', cat: '샘플·1차/2차수정', ko: '양쪽 귀 위치와 각도를 조금 조정해 주세요', zh: '麻烦调整一下两只耳朵的高度和角度，让它们更对称。' },
+    { id: 'p042', cat: '샘플·1차/2차수정', ko: '[팔|다리|팔·다리] 길이를 조금 더 [짧게|길게] 수정해 주세요', zh: '麻烦把[手臂|腿|手脚]长度稍微改[短|长]一点。' },
+    { id: 'p043', cat: '샘플·1차/2차수정', ko: '솜을 조금 더 [빵빵하게|말랑하게] 채워 주세요', zh: '充棉麻烦[再饱满一点|稍微软一点]，谢谢！' },
+    { id: 'p044', cat: '샘플·1차/2차수정', ko: '무료 수정은 몇 차까지 포함인가요?', zh: '请问打样费用里包含几次免费修改呢？' },
+    { id: 'p045', cat: '샘플·1차/2차수정', ko: '이 부분 추가 수정하면 비용이 얼마인가요?', zh: '请问如果追加修改这个部分，需要另外加多少钱呢？' },
+    { id: 'p046', cat: '샘플·1차/2차수정', ko: '수정 없이 이대로 최종 확정(定稿)하겠습니다!', zh: '这样很可爱！不用修改了，确认定稿！' },
+
+    // 바디·옵션·부자재 (10)
+    { id: 'p047', cat: '바디·옵션·부자재', ko: '{size} 바디에 관절 뼈대 추가해 주세요', zh: '麻烦给这只{size}娃娃加上骨架，谢谢！' },
+    { id: 'p048', cat: '바디·옵션·부자재', ko: '뼈대는 소리 안 나는 무소음 뼈대로 부탁드려요', zh: '骨架请帮我用静音骨架（无声骨架），谢谢！' },
+    { id: 'p049', cat: '바디·옵션·부자재', ko: '귀는 [고무줄|자석] 탈부착으로 제작 가능한가요?', zh: '请问耳朵可以做成[皮筋款|磁吸款]可拆卸的吗？' },
+    { id: 'p050', cat: '바디·옵션·부자재', ko: '꼬리는 [자석 탈부착|와이어 삽입]으로 해 주세요', zh: '尾巴请做成[磁吸可拆卸|带铁丝可造型]的款式。' },
+    { id: 'p051', cat: '바디·옵션·부자재', ko: '발바닥에 젤리(발자국) 자수 추가해 주세요', zh: '脚底麻烦加上肉垫绣花，谢谢！' },
+    { id: 'p052', cat: '바디·옵션·부자재', ko: '볼터치는 [아주 옅게|아예 빼고] 해 주세요', zh: '腮红麻烦[打淡一点|就不要打了]。' },
+    { id: 'p053', cat: '바디·옵션·부자재', ko: '가방 고리(키링 고리) 부착 가능한가요?', zh: '请问头顶可以加装挂件扣/钥匙扣挂环吗？' },
+    { id: 'p054', cat: '바디·옵션·부자재', ko: '자석 방향/극성을 맞춰서 잘 붙게 해 주세요', zh: '安装磁铁时麻烦确认一下磁极方向，确保能稳稳吸住！' },
+    { id: 'p055', cat: '바디·옵션·부자재', ko: '앞머리가 눈을 많이 가리지 않게 길이를 맞춰 주세요', zh: '刘海长度麻烦修剪调整一下，尽量不要遮住眼睛。' },
+    { id: 'p056', cat: '바디·옵션·부자재', ko: '이 인형에 맞는 [옷|소품|옷·소품]도 같이 제작 가능한가요?', zh: '请问这个尺寸的娃娃[衣服|配件|衣服和配件]也可以一起定制吗？' },
+
+    // 일정·대기·독촉 (10)
+    { id: 'p057', cat: '일정·대기·독촉', ko: '{days}일 제작 기간은 영업일 기준인가요?', zh: '请问{days}天的制作工期是按工作日计算的吗？' },
+    { id: 'p058', cat: '일정·대기·독촉', ko: '현재 어느 단계까지 진행됐는지 알 수 있을까요?', zh: '请问现在做到哪一步了呢？（电绣/缝合/充棉）' },
+    { id: 'p059', cat: '일정·대기·독촉', ko: '대략 며칠쯤 완성 예정일까요?', zh: '请问大概什么时间能完工出货呢？' },
+    { id: 'p060', cat: '일정·대기·독촉', ko: '명절/휴무 기간엔 제작 일정이 어떻게 되나요?', zh: '请问节假日放假期间工期怎么顺延计算呢？' },
+    { id: 'p061', cat: '일정·대기·독촉', ko: '예정일이 지났는데 진행 상황 확인 부탁드려요', zh: '不好意思打扰您，已经过了预计工期，麻烦帮忙查一下进度！' },
+    { id: 'p062', cat: '일정·대기·독촉', ko: '지연되는 이유와 새 완성 예정일 알려 주세요', zh: '能告诉我一下延期大概是什么原因，以及新的预计完成时间吗？' },
+    { id: 'p063', cat: '일정·대기·독촉', ko: '급한 건이라 혹시 일정 앞당길 수 있을까요?', zh: '这单比较急，请问方便帮我加急提前安排吗？如需加急费也请告诉我。' },
+    { id: 'p064', cat: '일정·대기·독촉', ko: '아직 재단 전이면 세부 옵션 변경 가능할까요?', zh: '请问如果还没开始裁剪，可以稍微修改一下细节要求吗？' },
+    { id: 'p065', cat: '일정·대기·독촉', ko: '다음 중간 사진 언제쯤 주실 수 있는지 알려 주세요', zh: '请问下次大概什么时候可以更新进度照片给我呢？' },
+    { id: 'p066', cat: '일정·대기·독촉', ko: '재촉해서 죄송하지만 대기 중인 분이 계셔서요', zh: '不好意思一直催您，因为这边也在等消息确认，麻烦多费心啦！' },
+
+    // 결제·단가·견적 (10)
+    { id: 'p067', cat: '결제·단가·견적', ko: '{size} {qty}체 기준 총 견적 얼마인가요?', zh: '请问做{qty}只{size}的话，一共报价是多少呢？' },
+    { id: 'p068', cat: '결제·단가·견적', ko: '여러 체 같이 주문하면 할인되나요?', zh: '请问一次下单多只的话会有优惠价格吗？' },
+    { id: 'p069', cat: '결제·단가·견적', ko: '선금·중도금·잔금 비율이 어떻게 되나요?', zh: '请问定金、中款、尾款的付款比例是怎么安排的呢？' },
+    { id: 'p070', cat: '결제·단가·견적', ko: '결제 완료했습니다! 확인 부탁드려요', zh: '已经付款完成啦，麻烦您查收确认！' },
+    { id: 'p071', cat: '결제·단가·견적', ko: '잔금 결제 링크 보내 주세요', zh: '麻烦发一下尾款拍付链接，谢谢！' },
+    { id: 'p072', cat: '결제·단가·견적', ko: '[타오바오|알리페이]로 결제 가능한가요?', zh: '请问支持[淘宝链接|支付宝]付款吗？' },
+    { id: 'p073', cat: '결제·단가·견적', ko: '추가 비용이 어떤 항목 때문에 붙은 건가요?', zh: '麻烦说明一下这笔额外费用具体包含哪些项目呢？' },
+    { id: 'p074', cat: '결제·단가·견적', ko: '주문 취소 시 선금 환불 규정이 어떻게 되나요?', zh: '请问如果中途取消订单，定金的退还规则是怎么样的？' },
+    { id: 'p075', cat: '결제·단가·견적', ko: '국내 배송비 포함 금액인지 확인해 주세요', zh: '请问这个报价包含中国国内快递费了吗？' },
+    { id: 'p076', cat: '결제·단가·견적', ko: '결제 내역서(영수증) 캡처 보내 주실 수 있나요?', zh: '方便发一张收款/订单明细截图给我留存对账吗？谢谢！' },
+
+    // 배대지·포장·배송 (10)
+    { id: 'p077', cat: '배대지·포장·배송', ko: '이 배대지 주소로 발송해 주세요', zh: '请帮我发到这个转运仓地址，谢谢！' },
+    { id: 'p078', cat: '배대지·포장·배송', ko: '택배 송장 수취인 칸에 개인사서함 번호 꼭 적어 주세요', zh: '填快递单时请务必写上收件人后面的转运仓编号/识别码！' },
+    { id: 'p079', cat: '배대지·포장·배송', ko: '출고되면 송장번호(운송장) 알려 주세요', zh: '发货后麻烦第一时间告诉我快递单号，谢谢！' },
+    { id: 'p080', cat: '배대지·포장·배송', ko: '이 주문들이랑 합배송 가능할까요?', zh: '请问这几个订单可以一起合并发货吗？' },
+    { id: 'p081', cat: '배대지·포장·배송', ko: '방수 비닐이랑 박스 완충 포장 꼼꼼히 부탁드려요', zh: '海外转运路途较远，麻烦做好防水和防压打包，谢谢！' },
+    { id: 'p082', cat: '배대지·포장·배송', ko: '진공 압축 포장은 하지 말아 주세요 (얼굴 망가짐)', zh: '请不要使用真空压缩打包哦，怕娃娃压变形，谢谢！' },
+    { id: 'p083', cat: '배대지·포장·배송', ko: '포장하기 전에 최종 출고 사진 한 장 부탁드려요', zh: '打包发出前麻烦拍一张最终全套实物图确认，谢谢！' },
+    { id: 'p084', cat: '배대지·포장·배송', ko: '택배 조회가 멈춰 있는데 확인 부탁드립니다', zh: '物流信息好几天没更新了，麻烦帮忙联系快递核实一下！' },
+    { id: 'p085', cat: '배대지·포장·배송', ko: '부자재([귀|꼬리|옷])가 빠졌어요, 재발송 부탁드려요', zh: '收到的包裹少了配件（[耳朵|尾巴|衣服]），麻烦帮忙补发一下！' },
+    { id: 'p086', cat: '배대지·포장·배송', ko: '무사히 잘 받았습니다! 예쁘게 만들어 주셔서 감사해요', zh: '娃娃已经平安收到啦，实物非常可爱，谢谢你们！' },
+
+    // 하자·교환·CS (10)
+    { id: 'p087', cat: '하자·교환·CS', ko: '[얼굴|눈] 좌우가 너무 비대칭이에요, 확인 부탁드려요', zh: '收到发现[脸部|眼睛]明显不对称，麻烦帮忙看一下照片！' },
+    { id: 'p088', cat: '하자·교환·CS', ko: '[자수가 풀린|봉제선이 터진] 부분이 있어요', zh: '这里[绣花脱线|缝线开裂]了，请问怎么处理呢？' },
+    { id: 'p089', cat: '하자·교환·CS', ko: '원단에 [오염|이염] 자국이 있습니다', zh: '布料表面有明显[污渍|染色]瑕疵，麻烦确认一下照片。' },
+    { id: 'p090', cat: '하자·교환·CS', ko: '주문한 원단번호와 다른 색으로 제작됐어요', zh: '收到的布料颜色和当初确认的色号不一样，麻烦核对一下记录。' },
+    { id: 'p091', cat: '하자·교환·CS', ko: '주문 수량({qty}체) 중 일부가 누락됐습니다', zh: '下单数量是{qty}只，但实际少收了，麻烦核实并补发！' },
+    { id: 'p092', cat: '하자·교환·CS', ko: '하자 부분이 심해서 재제작 가능할까요?', zh: '这个瑕疵比较严重，请问可以安排重新制作吗？' },
+    { id: 'p093', cat: '하자·교환·CS', ko: '반품이 어려우면 부분 환불로 협의 가능할까요?', zh: '海外寄回不太方便，请问可以协商部分退款补偿吗？' },
+    { id: 'p094', cat: '하자·교환·CS', ko: '공장 측 실수라면 반품 택배비 부담 부탁드립니다', zh: '因为是制作/发错货的问题，退换运费希望能由贵方承担。' },
+    { id: 'p095', cat: '하자·교환·CS', ko: '기록과 사진 증거 같이 보내드립니다', zh: '我把之前的聊天确认记录和实拍照片一起发给您对照。' },
+    { id: 'p096', cat: '하자·교환·CS', ko: '빠르게 처리해 주셔서 정말 감사합니다', zh: '感谢您积极耐心地帮我解决，合作愉快！' },
+
+    // 추가 실무 팁 (10) -> Total 106!
+    { id: 'p097', cat: '인사·첫문의', ko: '타오바오·위챗 계정 둘 다 같은 공장 맞나요?', zh: '请问您的淘宝店和这个微信号是同一家娃厂吗？' },
+    { id: 'p098', cat: '도안·원단색상', ko: '흰색 털 원단이 비치지 않게 안감 처리해 주세요', zh: '白色面料麻烦注意别透棉/透色，必要时加里布。' },
+    { id: 'p099', cat: '전자면피·자수', ko: '자수 밀도를 조금 더 촘촘하게 넣어 주세요', zh: '绣花密度麻烦再加密一点，不要露底布，谢谢！' },
+    { id: 'p100', cat: '전자면피·자수', ko: '실 색상을 사진 말고 판톤/실 번호로 알려 주실 수 있나요?', zh: '方便告诉我一下您用的绣线色号吗？我想核对一下。' },
+    { id: 'p101', cat: '샘플·1차/2차수정', ko: '이 사진은 얼굴 경락(모양 잡기) 전인가요, 후인가요?', zh: '请问这张照片是揉脸之前还是揉脸之后的状态呢？' },
+    { id: 'p102', cat: '바디·옵션·부자재', ko: '속바디(누드) 옆선/엉덩이 봉제선 꼼꼼히 마감해 주세요', zh: '裸娃侧面和背部的缝线麻烦收口整齐一点，尽量隐形。' },
+    { id: 'p103', cat: '일정·대기·독촉', ko: '[샘플|대량생산] 제작 슬롯(예약 자리) 지금 남아 있나요?', zh: '请问现在还有[打样|大货]档期（排单名额）吗？' },
+    { id: 'p104', cat: '결제·단가·견적', ko: '복제(재판)할 때도 샘플비 다시 내야 하나요?', zh: '请问以后复刻（再贩）的时候还需要重新付打样费吗？' },
+    { id: 'p105', cat: '배대지·포장·배송', ko: '배대지 입고 무게랑 박스 사이즈 알 수 있을까요?', zh: '方便告诉我一下打包后的包裹重量和尺寸吗？我要报转运仓。' },
+    { id: 'p106', cat: '하자·교환·CS', ko: '실밥이 조금 많은데 정리 방법이나 조치 부탁드려요', zh: '收到发现线头比较多，麻烦帮忙说明怎么处理比较好。' },
+  ];
+
+  /* =====================================================================
+   *  72 Cotton Doll Factory Glossary Terms
+   * ===================================================================== */
+  const GLOSSARY_TERMS = [
+    // 제작단계·일정 (15)
+    { cat: '제작·일정', ko: '전자면피', zh: '电子面皮', read: '디엔쯔 미엔피', note: '실제 자수 전 얼굴 자수 디지털 시안' },
+    { cat: '제작·일정', ko: '면피 (얼굴 원단)', zh: '面皮', read: '미엔피', note: '자수를 놓은 인형 얼굴 조각' },
+    { cat: '제작·일정', ko: '전수투 (전자자수 도안)', zh: '电绣图', read: '디엔시우투', note: '자수기계 입력용 시안 파일' },
+    { cat: '제작·일정', ko: '샘플 제작 (다양)', zh: '打样', read: '다양', note: '도안으로 첫 샘플 만드는 공정' },
+    { cat: '제작·일정', ko: '1차 샘플', zh: '一版样', read: '이반양', note: '줄여서 一版 (이반)' },
+    { cat: '제작·일정', ko: '2차 샘플', zh: '二版样', read: '얼반양', note: '수정 후 다시 만든 2차 샘플' },
+    { cat: '제작·일정', ko: '샘플 수정 (개판)', zh: '改版', read: '가이반', note: '1차 수정 一改 · 2차 수정 二改' },
+    { cat: '제작·일정', ko: '최종 확정 (도안 픽스)', zh: '定稿', read: '딩가오', note: '더 수정 없이 확정하는 단계' },
+    { cat: '제작·일정', ko: '대량생산 (따후오)', zh: '大货', read: '따후오', note: '공구/벌크 본생산' },
+    { cat: '제작·일정', ko: '개인 단품 제작 (사생)', zh: '私生', read: '쓰성', note: '소장용 1체 단독 제작' },
+    { cat: '제작·일정', ko: '복제 / 재판', zh: '复刻', read: '푸커', note: '이전 인형 동일 도안 재생산' },
+    { cat: '제작·일정', ko: '제작 슬롯 / 순번', zh: '排单', read: '파이단', note: '공장 제작 대기줄(档期=일정)' },
+    { cat: '제작·일정', ko: '제작 기간', zh: '工期', read: '공치', note: '예: 30일 工期' },
+    { cat: '제작·일정', ko: '영업일', zh: '工作日', read: '공쭤르', note: '주말·중국 공휴일 제외 일수' },
+    { cat: '제작·일정', ko: '자연일 (달력일)', zh: '自然日', read: '쯔란르', note: '주말 포함 달력상 날짜' },
+
+    // 원단·색상 (13)
+    { cat: '원단·색상', ko: '원단번호', zh: '面料色号', read: '미엔랴오 써하오', note: '도안에 표기하는 컬러 번호' },
+    { cat: '원단·색상', ko: '원단 색상표 (컬러칩)', zh: '色卡', read: '써카', note: '공장에서 보내주는 원단 표' },
+    { cat: '원단·색상', ko: '1mm 보아 (수정초유)', zh: '1mm水晶超柔', read: '쉐이징 차오로우', note: '솜인형 얼굴·바디 기본 짧은 털' },
+    { cat: '원단·색상', ko: '5mm 모 원단', zh: '5mm毛绒', read: '마오롱', note: '보통 머리카락/동물 몸통용' },
+    { cat: '원단·색상', ko: '토끼털 원단', zh: '兔毛', read: '투마오', note: '복슬복슬 부드러운 긴 털' },
+    { cat: '원단·색상', ko: '긴 털 (고온사/장모)', zh: '长毛', read: '창마오', note: '가발·폭탄머리 스타일용' },
+    { cat: '원단·색상', ko: '원단 배색 / 이어붙임', zh: '拼接', read: '핀지에', note: '배·주둥이·꼬리끝 색 분리' },
+    { cat: '원단·색상', ko: '안감', zh: '里布', read: '리부', note: '흰 원단 비침 방지용 안감' },
+    { cat: '원단·색상', ko: '색차 (색감 차이)', zh: '色差', read: '써차', note: '화면 vs 실물 색 차이' },
+    { cat: '원단·색상', ko: '원단 품절', zh: '缺货', read: '취에후오', note: '재고 없음' },
+    { cat: '원단·색상', ko: '단종', zh: '停产', read: '팅찬', note: '더 이상 생산 안 함' },
+    { cat: '원단·색상', ko: '원단 염색', zh: '定染', read: '딩란', note: '원하는 색으로 소량 염색' },
+    { cat: '원단·색상', ko: '비슷한 색 원단', zh: '相近色', read: '시앙진써', note: '대체 색 추천받을 때' },
+
+    // 얼굴·자수 (12)
+    { cat: '얼굴·자수', ko: '자수', zh: '绣花', read: '시우화', note: '모든 기계 자수 공정' },
+    { cat: '얼굴·자수', ko: '자수 실', zh: '绣线', read: '시우시엔', note: '실 색 변경 시 핵심 단어' },
+    { cat: '얼굴·자수', ko: '눈 테두리 자수', zh: '眼眶绣花', read: '옌쾅 시우화', note: '눈 외곽선 색' },
+    { cat: '얼굴·자수', ko: '눈동자 하이라이트', zh: '眼睛高光', read: '옌징 가오광', note: '눈 안쪽 반짝이 자수' },
+    { cat: '얼굴·자수', ko: '자수 밀도', zh: '绣花密度', read: '시우화 미두', note: '밑 원단 안 비치게 촘촘히' },
+    { cat: '얼굴·자수', ko: '볼터치', zh: '腮红', read: '사이홍', note: '볼 홍조/치크 작업' },
+    { cat: '얼굴·자수', ko: '점 (얼굴 점)', zh: '痣', read: '쯔', note: '눈밑 점/눈 위 점 등' },
+    { cat: '얼굴·자수', ko: '주둥이 / 입 주변', zh: '口鼻区', read: '코우비취', note: '동물 인형 입 주변 배색' },
+    { cat: '얼굴·자수', ko: '아플리케 (원단 덧붙임)', zh: '贴布绣', read: '티에부시우', note: '넓은 면적 배색 자수' },
+    { cat: '얼굴·자수', ko: '프린팅 / 열전사', zh: '印花', read: '인화', note: '자수 대신 그라데이션 인쇄' },
+    { cat: '얼굴·자수', ko: '발바닥 젤리 자수', zh: '肉垫绣花', read: '로우디엔 시우화', note: '발바닥 발자국 무늬' },
+    { cat: '얼굴·자수', ko: '실밥', zh: '线头', read: '시엔토우', note: '마감 후 남은 자투리 실' },
+
+    // 바디·머리·부자재 (13)
+    { cat: '바디·부자재', ko: '누드인형 (속바디)', zh: '裸娃', read: '루오와', note: '옷 없는 기본 인형 본체' },
+    { cat: '바디·부자재', ko: '인형 바디(몸체)', zh: '娃体', read: '와티', note: '몸통 패턴 비율' },
+    { cat: '바디·부자재', ko: '뼈대', zh: '骨架', read: '구지아', note: '포즈 잡는 관절 뼈대' },
+    { cat: '바디·부자재', ko: '무소음 뼈대', zh: '静音骨架', read: '징인 구지아', note: '꺾을 때 소리 안 나는 뼈대' },
+    { cat: '바디·부자재', ko: '소리 뼈대', zh: '响骨', read: '시앙구', note: '딱딱 소리 나는 뼈대' },
+    { cat: '바디·부자재', ko: '동물 귀', zh: '兽耳', read: '쇼우얼', note: '여우/고양이/강아지 귀' },
+    { cat: '바디·부자재', ko: '고무줄 귀', zh: '皮筋耳', read: '피진얼', note: '머리에 끼우는 탈부착 귀' },
+    { cat: '바디·부자재', ko: '자석 귀', zh: '磁吸耳', read: '츠시얼', note: '자석 탈부착 귀' },
+    { cat: '바디·부자재', ko: '자석 꼬리', zh: '磁吸尾', read: '츠시웨이', note: '자석 탈부착 꼬리' },
+    { cat: '바디·부자재', ko: '와이어 꼬리', zh: '铁丝尾', read: '티에쓰웨이', note: '구부러지는 철사 꼬리' },
+    { cat: '바디·부자재', ko: '앞머리 / 뒷머리', zh: '刘海 / 后发', read: '리우하이 / 허우파', note: '머리카락 패턴 구분' },
+    { cat: '바디·부자재', ko: '폭탄머리 / 가발', zh: '炸毛发', read: '자마오파', note: '빗질·스타일링용 긴 털' },
+    { cat: '바디·부자재', ko: '찍찍이 (벨크로)', zh: '魔术贴', read: '모슈티에', note: '소품·옷 부착용' },
+
+    // 공정·품질·포장 (9)
+    { cat: '공정·품질', ko: '솜 채우기', zh: '充棉', read: '총미엔', note: '빵빵하게: 充棉饱满' },
+    { cat: '공정·품질', ko: '봉제 / 재봉', zh: '缝合', read: '펑허', note: '봉제선: 缝线' },
+    { cat: '공정·품질', ko: '얼굴 경락 (루아롄)', zh: '揉脸', read: '로우롄', note: '솜 모양 손으로 만져 잡기' },
+    { cat: '공정·품질', ko: '대칭 / 비대칭', zh: '对称 / 不对称', read: '두이천', note: '눈·귀 높이 체크 시 사용' },
+    { cat: '공정·품질', ko: '하자 / 불량', zh: '瑕疵', read: '시아츠', note: '제작 오류·오염 포함' },
+    { cat: '공정·품질', ko: '오염 / 이염', zh: '污渍 / 染色', read: '우즈 / 란써', note: '얼룩이나 색 번짐' },
+    { cat: '공정·품질', ko: '포장', zh: '打包', read: '다바오', note: '방수·완충: 防水防压' },
+    { cat: '공정·품질', ko: '진공 압축 포장', zh: '真空压缩', read: '전콩 야쑤어', note: '얼굴 눌리니 피하는 포장' },
+    { cat: '공정·품질', ko: '뽁뽁이 (에어캡)', zh: '气泡膜', read: '치파오모', note: '완충재 요청할 때' },
+
+    // 결제·배송·CS (10)
+    { cat: '결제·배송', ko: '선금 / 계약금', zh: '定金', read: '딩진', note: '중도금은 中款 (종콴)' },
+    { cat: '결제·배송', ko: '잔금', zh: '尾款', read: '웨이콴', note: '제작 완료 후 마지막 결제' },
+    { cat: '결제·배송', ko: '최소 주문 수량', zh: '起订量', read: '치딩량', note: 'MOQ' },
+    { cat: '결제·배송', ko: '배대지', zh: '转运仓', read: '주안윈창', note: '중국 내 배송대행 창고' },
+    { cat: '결제·배송', ko: '출고 / 발송', zh: '发货', read: '파화', note: '출고 지연: 延期发货' },
+    { cat: '결제·배송', ko: '송장번호', zh: '快递单号', read: '콰이디 단하오', note: '중국 국내 택배 운송장' },
+    { cat: '결제·배송', ko: '합배송', zh: '合并发货', read: '허빙 파화', note: '여러 건 묶어 발송' },
+    { cat: '결제·배송', ko: '재발송 / 누락 발송', zh: '补发', read: '부파', note: '빠진 부품·인형 추가 발송' },
+    { cat: '결제·배송', ko: '부분 환불', zh: '部分退款', read: '부펀 투이콴', note: '하자 보상 협의 시' },
+    { cat: '결제·배송', ko: '인형공장', zh: '娃厂', read: '와창', note: '중국 커뮤니티 기본 줄임말' },
+  ];
+
+  const PHRASE_CATS = ['전체', '★ 즐겨찾기', '내 상용구', '인사·첫문의', '도안·원단색상', '전자면피·자수', '샘플·1차/2차수정', '바디·옵션·부자재', '일정·대기·독촉', '결제·단가·견적', '배대지·포장·배송', '하자·교환·CS'];
+  const GLOSSARY_CATS = ['전체', '제작·일정', '원단·색상', '얼굴·자수', '바디·부자재', '공정·품질', '결제·배송'];
+
+  const LS_CUSTOM = 'cd_custom_phrases_v1';
+  const LS_FAVS = 'cd_fav_phrases_v1';
+  const LS_VARS = 'cd_vars_v1';
+  const LS_PRON = 'cd_show_pron_v1';
+  const LS_OPTS = 'cd_opts_v1';
+
+  // State
+  let currentTab = 'phrases';
+  let currentPhraseCat = '전체';
+  let currentGlossaryCat = '전체';
+  let showPron = localStorage.getItem(LS_PRON) !== '0';
+  let toastTimer = null;
+
+  function loadJson(key, fallback) {
+    try {
+      const v = JSON.parse(localStorage.getItem(key) || 'null');
+      return v == null ? fallback : v;
+    } catch (_) { return fallback; }
+  }
+
+  let customPhrases = loadJson(LS_CUSTOM, []);
+  if (!Array.isArray(customPhrases)) customPhrases = [];
+  let favSet = new Set(loadJson(LS_FAVS, []));
+  let vars = loadJson(LS_VARS, { size: '20cm', qty: '1', days: '30' });
+
+  let opts = loadJson(LS_OPTS, {}) || {};
+
+  // DOM
+  const statPhrases = document.getElementById('statPhrases');
+  const statGlossary = document.getElementById('statGlossary');
+  const varSize = document.getElementById('varSize');
+  const varQty = document.getElementById('varQty');
+  const varDays = document.getElementById('varDays');
+
+  const phraseSearch = document.getElementById('phraseSearch');
+  const phraseCatStrip = document.getElementById('phraseCatStrip');
+  const phraseCountText = document.getElementById('phraseCountText');
+  const resetSearchBtn = document.getElementById('resetSearchBtn');
+  const phraseGrid = document.getElementById('phraseGrid');
+  const openAddBtn = document.getElementById('openAddBtn');
+
+  const glossarySearch = document.getElementById('glossarySearch');
+  const glossaryCatStrip = document.getElementById('glossaryCatStrip');
+  const glossaryCountText = document.getElementById('glossaryCountText');
+  const pronToggleBtn = document.getElementById('pronToggleBtn');
+  const glossaryGrid = document.getElementById('glossaryGrid');
+
+  const freeText = document.getElementById('freeText');
+  const openPapagoKoZh = document.getElementById('openPapagoKoZh');
+  const openGoogleKoZh = document.getElementById('openGoogleKoZh');
+  const openPapagoZhKo = document.getElementById('openPapagoZhKo');
+  const openGoogleZhKo = document.getElementById('openGoogleZhKo');
+
+  const exportBtn = document.getElementById('exportBtn');
+  const importInput = document.getElementById('importInput');
+  const resetDataBtn = document.getElementById('resetDataBtn');
+
+  const addModal = document.getElementById('addModal');
+  const closeAddBtn = document.getElementById('closeAddBtn');
+  const newKo = document.getElementById('newKo');
+  const newZh = document.getElementById('newZh');
+  const addErr = document.getElementById('addErr');
+  const saveCustomBtn = document.getElementById('saveCustomBtn');
+
+  const copyModal = document.getElementById('copyModal');
+  const closeCopyBtn = document.getElementById('closeCopyBtn');
+  const copyKoPreview = document.getElementById('copyKoPreview');
+  const copyTextArea = document.getElementById('copyTextArea');
+
+  const resetModal = document.getElementById('resetModal');
+  const closeResetBtn = document.getElementById('closeResetBtn');
+  const cancelResetBtn = document.getElementById('cancelResetBtn');
+  const confirmResetBtn = document.getElementById('confirmResetBtn');
+
+  const toastEl = document.getElementById('toast');
+
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  }
+
+  // [A|B] 형태의 선택 항목
+  const OPT_RE = /\[([^\[\]|]*(?:\|[^\[\]|]*)+)\]/g;
+
+  function varValues() {
+    return {
+      size: (varSize.value || '20cm').trim(),
+      qty: (varQty.value || '1').trim(),
+      days: (varDays.value || '30').trim(),
+    };
+  }
+
+  function optGroups(str) {
+    return Array.from(str.matchAll(OPT_RE), m => m[1].split('|'));
+  }
+
+  function picked(id, i, len) {
+    const n = (opts[id] || [])[i];
+    return Number.isInteger(n) && n >= 0 && n < len ? n : 0;
+  }
+
+  // html=true 이면 바꿀 수 있는 부분을 모두 빨갛게 표시
+  function fill(str, id, html) {
+    const v = varValues();
+    const wrap = x => html ? `<span class="var-hl">${esc(x)}</span>` : x;
+    let i = 0;
+    return (html ? esc(str) : str)
+      .replace(OPT_RE, (_, body) => {
+        const list = body.split('|');
+        const choice = list[picked(id, i++, list.length)];
+        return html ? `<span class="var-hl">${choice}</span>` : choice;
+      })
+      .replace(/\{(size|qty|days)\}/g, (_, k) => wrap(v[k]));
+  }
+
+  async function copyToClipboard(text, koLabel) {
+    let copied = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch (_) { copied = false; }
+    }
+    if (!copied) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (_) {}
+      try { copied = document.execCommand('copy'); } catch (_) { copied = false; }
+      document.body.removeChild(ta);
+    }
+    if (copied && navigator.vibrate) {
+      try { navigator.vibrate(14); } catch (_) {}
+    }
+    if (!copied) {
+      copyKoPreview.textContent = koLabel || '';
+      copyTextArea.value = text;
+      copyModal.classList.add('open');
+      setTimeout(() => {
+        copyTextArea.focus();
+        copyTextArea.select();
+        try { copyTextArea.setSelectionRange(0, text.length); } catch (_) {}
+      }, 60);
+    }
+    return copied;
+  }
+
+  function saveFavs() {
+    localStorage.setItem(LS_FAVS, JSON.stringify(Array.from(favSet)));
+  }
+
+  function saveCustom() {
+    localStorage.setItem(LS_CUSTOM, JSON.stringify(customPhrases));
+  }
+
+  function saveVars() {
+    localStorage.setItem(LS_VARS, JSON.stringify({
+      size: varSize.value,
+      qty: varQty.value,
+      days: varDays.value,
+    }));
+  }
+
+  function saveOpts() {
+    localStorage.setItem(LS_OPTS, JSON.stringify(opts));
+  }
+
+  // Update stats
+  function updateStats() {
+    statPhrases.textContent = `상용구 ${BUILTIN_PHRASES.length + customPhrases.length}개`;
+    statGlossary.textContent = `용어 ${GLOSSARY_TERMS.length}개`;
+  }
+
+  // Tabs
+  document.querySelectorAll('.seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentTab = btn.dataset.tab;
+      document.querySelectorAll('.seg-btn').forEach(b => {
+        const on = b.dataset.tab === currentTab;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.panel').forEach(p => {
+        p.classList.toggle('active', p.id === 'panel-' + currentTab);
+      });
+    });
+  });
+
+  // Vars input
+  varSize.value = vars.size || '20cm';
+  varQty.value = vars.qty || '1';
+  varDays.value = vars.days || '30';
+  [varSize, varQty, varDays].forEach(el => {
+    el.addEventListener('input', () => {
+      saveVars();
+      renderPhrases();
+    });
+  });
+
+  // Phrase Categories
+  function renderPhraseCats() {
+    phraseCatStrip.innerHTML = '';
+    PHRASE_CATS.forEach(cat => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'cat-chip'
+        + (cat === '★ 즐겨찾기' ? ' star-chip' : '')
+        + (currentPhraseCat === cat ? ' active' : '');
+      if (cat === '★ 즐겨찾기' && favSet.size) {
+        chip.textContent = `★ 즐겨찾기 ${favSet.size}`;
+      } else if (cat === '내 상용구' && customPhrases.length) {
+        chip.textContent = `내 상용구 ${customPhrases.length}`;
+      } else {
+        chip.textContent = cat;
+      }
+      chip.addEventListener('click', () => {
+        currentPhraseCat = cat;
+        renderPhraseCats();
+        renderPhrases();
+      });
+      phraseCatStrip.appendChild(chip);
+    });
+  }
+
+  function renderPhrases() {
+    const q = phraseSearch.value.trim().toLowerCase();
+    resetSearchBtn.style.display = q ? 'inline-flex' : 'none';
+
+    const all = [...customPhrases, ...BUILTIN_PHRASES];
+    const filtered = all.filter(item => {
+      if (currentPhraseCat === '★ 즐겨찾기' && !favSet.has(item.id)) return false;
+      else if (currentPhraseCat === '내 상용구' && !item.custom) return false;
+      else if (currentPhraseCat !== '전체' && currentPhraseCat !== '★ 즐겨찾기' && currentPhraseCat !== '내 상용구' && item.cat !== currentPhraseCat) return false;
+
+      if (q) {
+        // 선택하지 않은 항목도 검색되도록 원문까지 포함
+        const koFull = (fill(item.ko, item.id) + ' ' + item.ko).toLowerCase();
+        const zhFull = (fill(item.zh, item.id) + ' ' + item.zh).toLowerCase();
+        return koFull.includes(q) || zhFull.includes(q) || item.cat.toLowerCase().includes(q);
+      }
+      return true;
+    });
+
+    phraseCountText.textContent = `${currentPhraseCat} ${filtered.length}개 · 빨간 부분은 바꿀 수 있어요`;
+    phraseGrid.innerHTML = '';
+
+    if (!filtered.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-box';
+      if (currentPhraseCat === '★ 즐겨찾기') {
+        empty.innerHTML = '아직 별표(☆) 누른 상용구가 없어요.<br>자주 쓰는 문장 오른쪽 별표를 눌러 모아 두세요!';
+      } else if (currentPhraseCat === '내 상용구') {
+        empty.innerHTML = '아직 추가한 상용구가 없어요.<br>위 <b>+ 추가</b> 버튼으로 내 공장용 문장을 만들어 보세요!';
+      } else {
+        empty.textContent = '검색 결과가 없어요. 다른 단어로 찾아보세요.';
+      }
+      phraseGrid.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'p-card';
+
+      const top = document.createElement('div');
+      top.className = 'p-top';
+      top.innerHTML = `<span class="p-cat">${esc(item.cat)}</span>`;
+      const tools = document.createElement('div');
+      tools.className = 'p-tools';
+      top.appendChild(tools);
+
+      const ko = document.createElement('div');
+      ko.className = 'p-ko';
+      const zh = document.createElement('div');
+      zh.className = 'p-zh';
+      zh.lang = 'zh-CN';
+      const paint = () => {
+        ko.innerHTML = fill(item.ko, item.id, true);
+        zh.innerHTML = fill(item.zh, item.id, true);
+      };
+      paint();
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'copy-btn';
+      copyBtn.textContent = '중국어 복사';
+
+      card.append(top, ko, zh);
+
+      const zhGroups = optGroups(item.zh);
+      const koGroups = optGroups(item.ko);
+      zhGroups.forEach((list, gi) => {
+        const row = document.createElement('div');
+        row.className = 'opt-row';
+        const labels = koGroups[gi] && koGroups[gi].length === list.length ? koGroups[gi] : list;
+        const sync = () => {
+          Array.from(row.children).forEach((b, n) => {
+            const on = n === picked(item.id, gi, list.length);
+            b.classList.toggle('on', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        };
+        labels.forEach((label, n) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'opt-btn';
+          b.textContent = label;
+          b.addEventListener('click', () => {
+            const sel = opts[item.id] || [];
+            sel[gi] = n;
+            opts[item.id] = sel;
+            saveOpts();
+            sync();
+            paint();
+          });
+          row.appendChild(b);
+        });
+        sync();
+        card.appendChild(row);
+      });
+      card.appendChild(copyBtn);
+
+      const starBtn = document.createElement('button');
+      starBtn.type = 'button';
+      const isFav = favSet.has(item.id);
+      starBtn.className = 'icon-act' + (isFav ? ' starred' : '');
+      starBtn.setAttribute('aria-label', isFav ? '즐겨찾기 해제' : '즐겨찾기 추가');
+      starBtn.textContent = isFav ? '★' : '☆';
+      starBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (favSet.has(item.id)) favSet.delete(item.id);
+        else favSet.add(item.id);
+        saveFavs();
+        renderPhraseCats();
+        renderPhrases();
+      });
+
+      const doCopy = async () => {
+        const ok = await copyToClipboard(fill(item.zh, item.id), fill(item.ko, item.id));
+        if (ok) {
+          card.classList.add('flash');
+          copyBtn.textContent = '복사됨 ✓';
+          showToast('중국어가 복사됐어요!');
+          setTimeout(() => {
+            card.classList.remove('flash');
+            copyBtn.textContent = '중국어 복사';
+          }, 1250);
+        }
+      };
+      copyBtn.addEventListener('click', doCopy);
+      [ko, zh].forEach(el => el.addEventListener('click', () => {
+        if (!String(window.getSelection())) doCopy();   // 글자를 드래그 중이면 무시
+      }));
+
+      tools.appendChild(starBtn);
+
+      if (item.custom) {
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'icon-act del';
+        delBtn.setAttribute('aria-label', '상용구 삭제');
+        delBtn.textContent = '✕';
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          customPhrases = customPhrases.filter(x => x.id !== item.id);
+          favSet.delete(item.id);
+          saveCustom();
+          saveFavs();
+          updateStats();
+          renderPhraseCats();
+          renderPhrases();
+          showToast('내 상용구를 삭제했어요');
+        });
+        tools.appendChild(delBtn);
+      }
+
+      phraseGrid.appendChild(card);
+    });
+  }
+
+  phraseSearch.addEventListener('input', renderPhrases);
+  resetSearchBtn.addEventListener('click', () => {
+    phraseSearch.value = '';
+    renderPhrases();
+  });
+
+  // Glossary
+  function renderGlossaryCats() {
+    glossaryCatStrip.innerHTML = '';
+    GLOSSARY_CATS.forEach(cat => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'cat-chip' + (currentGlossaryCat === cat ? ' active' : '');
+      chip.textContent = cat;
+      chip.addEventListener('click', () => {
+        currentGlossaryCat = cat;
+        renderGlossaryCats();
+        renderGlossary();
+      });
+      glossaryCatStrip.appendChild(chip);
+    });
+  }
+
+  function renderGlossary() {
+    const q = glossarySearch.value.trim().toLowerCase();
+    const filtered = GLOSSARY_TERMS.filter(t => {
+      if (currentGlossaryCat !== '전체' && t.cat !== currentGlossaryCat) return false;
+      if (q) {
+        return t.ko.toLowerCase().includes(q)
+          || t.zh.toLowerCase().includes(q)
+          || t.read.toLowerCase().includes(q)
+          || t.note.toLowerCase().includes(q);
+      }
+      return true;
+    });
+
+    glossaryCountText.textContent = `${currentGlossaryCat} ${filtered.length}개 · 누르면 중국어 용어만 복사`;
+    pronToggleBtn.textContent = showPron ? '발음 보기 ON' : '발음 보기 OFF';
+    pronToggleBtn.classList.toggle('on', showPron);
+
+    glossaryGrid.innerHTML = '';
+    if (!filtered.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-box';
+      empty.textContent = '찾는 용어가 없어요. 다른 키워드로 검색해 보세요.';
+      glossaryGrid.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(t => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'g-card';
+      card.innerHTML =
+        `<div class="g-left">` +
+          `<div class="g-ko">${esc(t.ko)}</div>` +
+          `<div class="g-note">${esc(t.note)}</div>` +
+        `</div>` +
+        `<div class="g-right">` +
+          `<div class="g-zh">${esc(t.zh)}</div>` +
+          (showPron ? `<div class="g-read">${esc(t.read)}</div>` : '') +
+        `</div>`;
+      card.addEventListener('click', async () => {
+        const ok = await copyToClipboard(t.zh, t.ko);
+        if (ok) {
+          card.classList.add('flash');
+          showToast(`'${t.zh}' 복사됐어요!`);
+          setTimeout(() => card.classList.remove('flash'), 1000);
+        }
+      });
+      glossaryGrid.appendChild(card);
+    });
+  }
+
+  glossarySearch.addEventListener('input', renderGlossary);
+  pronToggleBtn.addEventListener('click', () => {
+    showPron = !showPron;
+    localStorage.setItem(LS_PRON, showPron ? '1' : '0');
+    renderGlossary();
+  });
+
+  // External free translation handoff
+  function openExternal(url) {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+  openPapagoKoZh.addEventListener('click', () => {
+    const q = encodeURIComponent(freeText.value.trim());
+    openExternal(`https://papago.naver.com/?sk=ko&tk=zh-CN&st=${q}`);
+  });
+  openGoogleKoZh.addEventListener('click', () => {
+    const q = encodeURIComponent(freeText.value.trim());
+    openExternal(`https://translate.google.com/?sl=ko&tl=zh-CN&text=${q}&op=translate`);
+  });
+  openPapagoZhKo.addEventListener('click', () => {
+    const q = encodeURIComponent(freeText.value.trim());
+    openExternal(`https://papago.naver.com/?sk=zh-CN&tk=ko&st=${q}`);
+  });
+  openGoogleZhKo.addEventListener('click', () => {
+    const q = encodeURIComponent(freeText.value.trim());
+    openExternal(`https://translate.google.com/?sl=zh-CN&tl=ko&text=${q}&op=translate`);
+  });
+
+  // Add Custom Phrase Modal
+  openAddBtn.addEventListener('click', () => {
+    addErr.style.display = 'none';
+    newKo.value = '';
+    newZh.value = '';
+    addModal.classList.add('open');
+    setTimeout(() => newKo.focus(), 60);
+  });
+  closeAddBtn.addEventListener('click', () => addModal.classList.remove('open'));
+  addModal.addEventListener('click', (e) => { if (e.target === addModal) addModal.classList.remove('open'); });
+
+  saveCustomBtn.addEventListener('click', () => {
+    const ko = newKo.value.trim();
+    const zh = newZh.value.trim();
+    if (!ko || !zh) {
+      addErr.textContent = '한국어 설명과 중국어 문장을 모두 입력해 주세요.';
+      addErr.style.display = 'block';
+      return;
+    }
+    const id = 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    customPhrases.unshift({ id, cat: '내 상용구', ko, zh, custom: true });
+    saveCustom();
+    updateStats();
+    currentPhraseCat = '내 상용구';
+    renderPhraseCats();
+    renderPhrases();
+    addModal.classList.remove('open');
+    showToast('내 상용구 버튼을 저장했어요!');
+  });
+
+  // Copy fallback modal
+  closeCopyBtn.addEventListener('click', () => copyModal.classList.remove('open'));
+  copyModal.addEventListener('click', (e) => { if (e.target === copyModal) copyModal.classList.remove('open'); });
+
+  // Export / Import / Reset
+  exportBtn.addEventListener('click', () => {
+    const payload = {
+      app: 'cotton-doll-phrases',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      customPhrases,
+      favs: Array.from(favSet),
+      opts,
+      vars: { size: varSize.value, qty: varQty.value, days: varDays.value },
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `cotton-doll-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('백업 파일을 저장했어요!');
+  });
+
+  importInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result || '{}'));
+        if (Array.isArray(data.customPhrases)) {
+          customPhrases = data.customPhrases.filter(x => x && x.id && x.ko && x.zh).map(x => ({
+            id: String(x.id), cat: '내 상용구', ko: String(x.ko), zh: String(x.zh), custom: true,
+          }));
+          saveCustom();
+        }
+        if (Array.isArray(data.favs)) {
+          favSet = new Set(data.favs.map(String));
+          saveFavs();
+        }
+        if (data.opts && typeof data.opts === 'object') {
+          opts = data.opts;
+          saveOpts();
+        }
+        if (data.vars) {
+          varSize.value = data.vars.size || '20cm';
+          varQty.value = data.vars.qty || '1';
+          varDays.value = data.vars.days || '30';
+          saveVars();
+        }
+        updateStats();
+        renderPhraseCats();
+        renderPhrases();
+        showToast('백업을 불러왔어요!');
+      } catch (_) {
+        showToast('백업 파일 형식을 확인해 주세요');
+      }
+      importInput.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  resetDataBtn.addEventListener('click', () => resetModal.classList.add('open'));
+  closeResetBtn.addEventListener('click', () => resetModal.classList.remove('open'));
+  cancelResetBtn.addEventListener('click', () => resetModal.classList.remove('open'));
+  resetModal.addEventListener('click', (e) => { if (e.target === resetModal) resetModal.classList.remove('open'); });
+  confirmResetBtn.addEventListener('click', () => {
+    customPhrases = [];
+    favSet = new Set();
+    opts = {};
+    saveOpts();
+    saveCustom();
+    saveFavs();
+    updateStats();
+    currentPhraseCat = '전체';
+    renderPhraseCats();
+    renderPhrases();
+    resetModal.classList.remove('open');
+    showToast('내 상용구와 즐겨찾기를 초기화했어요');
+  });
+
+  // Init
+  updateStats();
+  renderPhraseCats();
+  renderPhrases();
+  renderGlossaryCats();
+  renderGlossary();
+})();
+</script>
+</body>
+</html>
