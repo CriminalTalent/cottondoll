@@ -664,6 +664,8 @@
     .chip-strip-wrap { overflow: visible; margin-left: 0; margin-right: 0; padding: 0; }
     .chip-strip { width: auto; flex-wrap: wrap; }
   }
+  .p-py { font-size: 13px; line-height: 1.5; color: var(--ink-muted); margin-top: 4px; word-break: normal; }
+  .p-py .var-hl { font-weight: 700; }
 </style>
 </head>
 <body>
@@ -720,6 +722,7 @@
     <div class="result-count">
       <span id="phraseCountText">전체 106개 · 빨간 부분은 바꿀 수 있어요</span>
       <button type="button" class="mini-toggle" id="resetSearchBtn" style="display:none">검색 지우기</button>
+      <button type="button" class="mini-toggle" id="pyToggleBtn">병음 ON</button>
     </div>
 
     <div class="phrase-grid" id="phraseGrid"></div>
@@ -1064,6 +1067,188 @@
     { cat: '결제·배송', ko: '인형공장', zh: '娃厂', read: '와창', note: '중국 커뮤니티 기본 줄임말' },
   ];
 
+  // 중국어 원문 → 병음 (내가 추가한 상용구에는 없음)
+  const PINYIN = {
+   "您好，想咨询一下定制棉花娃娃！": "Nínhǎo, xiǎng zīxún yíxià dìngzhì miánhuā wáwá!",
+   "请问这个稿图可以做{qty}只{size}的娃娃吗？": "Qǐngwèn zhège gǎotú kěyǐ zuò {qty} zhī {size} de wáwá ma?",
+   "请问可以只做一只打样（私生）吗？": "Qǐngwèn kěyǐ zhǐ zuò yìzhī dǎyàng (sīshēng) ma?",
+   "请问大货起订量（MOQ）是多少只呢？": "Qǐngwèn dàhuò qǐdìngliàng (MOQ) shì duōshǎo zhī ne?",
+   "请问可以看一下{size}的报价单吗？谢谢！": "Qǐngwèn kěyǐ kàn yíxià {size} de bàojiàdān ma? Xièxiè!",
+   "麻烦发几张您家最近的打样实拍图参考一下，谢谢！": "Máfán fā jǐ zhāng nín jiā zuìjìn de dǎyàng shípāitú cānkǎo yíxià, xièxiè!",
+   "已经下单了，麻烦您帮我核对一下订单信息，谢谢！": "Yǐjīng xiàdān le, máfán nín bāng wǒ héduì yíxià dìngdān xìnxī, xièxiè!",
+   "麻烦您确认后方便时回复一下，谢谢！": "Máfán nín quèrèn hòu fāngbiàn shí huífù yíxià, xièxiè!",
+   "不好意思这么晚打扰您，明天方便再回复也可以的！": "Bùhǎoyìsī zhème wǎn dǎrǎo nín, míngtiān fāngbiàn zài huífù yě kěyǐ de!",
+   "谢谢，辛苦啦！": "Xièxiè, xīnkǔ la!",
+   "我把稿图和面料色号发给您，麻烦查收！": "Wǒ bǎ gǎotú hé miànliào sèhào fā gěi nín, máfán cháshōu!",
+   "麻烦发一下您家目前有的面料色卡照片，谢谢！": "Máfán fā yíxià nín jiā mùqián yǒu de miànliào sèkǎ zhàopiàn, xièxiè!",
+   "[肤色|头发|肤色和头发]的布料您有推荐的色号吗？": "[Fūsè|tóufa|fūsè hé tóufa] de bùliào nín yǒu tuījiàn de sèhào ma?",
+   "身体和脸部麻烦用1mm水晶超柔面料制作，谢谢！": "Shēntǐ hé liǎnbù máfán yòng 1mm shuǐjīng chāoróu miànliào zhìzuò, xièxiè!",
+   "头发麻烦用[5mm毛绒|兔毛]面料，谢谢！": "Tóufa máfán yòng [5mm máoróng|tùmáo] miànliào, xièxiè!",
+   "如果我选的色号缺货，麻烦推荐几个相近的颜色！": "Rúguǒ wǒ xuǎn de sèhào quēhuò, máfán tuījiàn jǐgè xiāngjìn de yánsè!",
+   "麻烦把这几个相近色号的布料放一起拍张对比图给我看看！": "Máfán bǎ zhè jǐgè xiāngjìn sèhào de bùliào fàng yìqǐ pāi zhāng duìbǐ tú gěi wǒ kànkàn!",
+   "我补充发一下正面、背面和侧面的稿图。": "Wǒ bǔchōng fā yíxià zhèngmiàn, bèimiàn hé cèmiàn de gǎotú.",
+   "请注意一下前耳内侧和后耳背面的配色不一样哦！": "Qǐng zhùyì yíxià qián'ěr nèicè hé hòu'ěr bèimiàn de pèisè bù yíyàng o!",
+   "稿图是左右不对称的，请一定按原图方向做，不要做反了！": "Gǎotú shì zuǒyòu bú duìchèn de, qǐng yídìng àn yuántú fāngxiàng zuò, búyào zuò fǎn le!",
+   "肚子、口鼻区和尾巴尖需要拼接白色（具体色号见标注）。": "Dǔzi, kǒubíqū hé wěiba jiān xūyào pīnjiē báisè (jùtǐ sèhào jiàn biāozhù).",
+   "这个花纹请问可以改成[印花|贴布绣]吗？": "Zhège huāwén qǐngwèn kěyǐ gǎichéng [yìnhuā|tiēbù xiù] ma?",
+   "开始制作前，麻烦一定先发我确认电子面皮，谢谢！": "Kāishǐ zhìzuò qián, máfán yídìng xiānfā wǒ quèrèn diànzi miànpí, xièxiè!",
+   "请问电子面皮大概什么时候能做好发我呢？": "Qǐngwèn diànzi miànpí dàgài shénme shíhòu néng zuòhǎo fā wǒ ne?",
+   "电子面皮确认没问题，可以按这个开始制作！": "Diànzi miànpí quèrèn méi wèntí, kěyǐ àn zhège kāishǐ zhìzuò!",
+   "麻烦按我标出来的图片修改一下电子面皮，谢谢！": "Máfán àn wǒ biāo chūlái de túpiàn xiūgǎi yíxià diànzi miànpí, xièxiè!",
+   "麻烦把眼睛稍微[放大|缩小]一点点。": "Máfán bǎ yǎnjīng shāowēi [fàngdà|suōxiǎo] yìdiǎndiǎn.",
+   "麻烦把两只眼睛的间距稍微[拉近|拉宽]一点。": "Máfán bǎ liǎng zhī yǎnjīng de jiānjù shāowēi [lājìn|lā kuān] yìdiǎn.",
+   "麻烦调整一下眼睛高光的位置和大小。": "Máfán tiáozhěng yíxià yǎnjīng gāoguāng de wèizhì hé dàxiǎo.",
+   "麻烦把鼻子和嘴巴再做小一点、圆润可爱一点。": "Máfán bǎ bízi hé zuǐbā zài zuò xiǎo yìdiǎn, yuánrùn kě'ài yìdiǎn.",
+   "请再核对一下眼周痣的数量和左右位置，谢谢！": "Qǐng zài héduì yíxià yǎnzhōu zhì de shùliàng hé zuǒyòu wèizhì, xièxiè!",
+   "耳朵内侧的[心形|图案]请用绣花工艺做，谢谢！": "Ěrduǒ nèicè de [xīnxíng|tú'àn] qǐng yòng xiùhuā gōngyì zuò, xièxiè!",
+   "麻烦把绣线颜色换成再[浅|深]一点的色调。": "Máfán bǎ xiù xiàn yánsè huànchéng zài [qiǎn|shēn] yìdiǎn de sèdiào.",
+   "请问可以拍一下实际选用的绣线颜色给我确认吗？": "Qǐngwèn kěyǐ pāi yíxià shíjì xuǎnyòng de xiù xiàn yánsè gěi wǒ quèrèn ma?",
+   "麻烦发一下样板的正面、侧面、背面实拍图，谢谢！": "Máfán fā yíxià yàngbǎn de zhèngmiàn, cèmiàn, bèimiàn shípāitú, xièxiè!",
+   "请问方便再拍一张俯拍图和一小段视频给我看看吗？": "Qǐngwèn fāngbiàn zài pāi yì zhāng fǔpāi tú hé yì xiǎo duàn shìpín gěi wǒ kànkàn ma?",
+   "我想核对一下颜色，麻烦在自然光下再拍一张，谢谢！": "Wǒ xiǎng héduì yíxià yánsè, máfán zài zìránguāng xià zài pāi yì zhāng, xièxiè!",
+   "我把一版样的修改意见整理好发给您，麻烦查看！": "Wǒ bǎ yībǎnyàng de xiūgǎi yìjiàn zhěnglǐ hǎo fā gěi nín, máfán chákàn!",
+   "脸部绣花和稿图有一点差异，麻烦对照再调整一下。": "Liǎnbù xiùhuā hé gǎotú yǒu yìdiǎn chāyì, máfán duìzhào zài tiáozhěng yíxià.",
+   "麻烦把脸型做得再饱满、圆润一点。": "Máfán bǎ liǎnxíng zuò de zài bǎomǎn, yuánrùn yìdiǎn.",
+   "麻烦调整一下两只耳朵的高度和角度，让它们更对称。": "Máfán tiáozhěng yíxià liǎng zhī ěrduǒ de gāodù hé jiǎodù, ràng tāmen gèng duìchèn.",
+   "麻烦把[手臂|腿|手脚]长度稍微改[短|长]一点。": "Máfán bǎ [shǒubì|tuǐ|shǒujiǎo] chángdù shāowēi gǎi [duǎn|cháng] yìdiǎn.",
+   "充棉麻烦[再饱满一点|稍微软一点]，谢谢！": "Chōngmián máfán [zài bǎomǎn yìdiǎn|shāowēi ruǎn yìdiǎn], xièxiè!",
+   "请问打样费用里包含几次免费修改呢？": "Qǐngwèn dǎyàng fèiyòng lǐ bāohán jǐcì miǎnfèi xiūgǎi ne?",
+   "请问如果追加修改这个部分，需要另外加多少钱呢？": "Qǐngwèn rúguǒ zhuījiā xiūgǎi zhège bùfèn, xūyào lìngwài jiā duōshǎo qián ne?",
+   "这样很可爱！不用修改了，确认定稿！": "Zhèyàng hěn kě'ài! Búyòng xiūgǎi le, quèrèn dìnggǎo!",
+   "麻烦给这只{size}娃娃加上骨架，谢谢！": "Máfán gěi zhèzhī {size} wáwá jiāshàng gǔjià, xièxiè!",
+   "骨架请帮我用静音骨架（无声骨架），谢谢！": "Gǔjià qǐng bāng wǒ yòng jìngyīn gǔjià (wúshēng gǔjià), xièxiè!",
+   "请问耳朵可以做成[皮筋款|磁吸款]可拆卸的吗？": "Qǐngwèn ěrduǒ kěyǐ zuòchéng [píjīn kuǎn|cíxī kuǎn] kěchāixiè de ma?",
+   "尾巴请做成[磁吸可拆卸|带铁丝可造型]的款式。": "Wěiba qǐng zuòchéng [cíxī kěchāixiè|dài tiěsī kě zàoxíng] de kuǎnshì.",
+   "脚底麻烦加上肉垫绣花，谢谢！": "Jiǎodǐ máfán jiāshàng ròu diàn xiùhuā, xièxiè!",
+   "腮红麻烦[打淡一点|就不要打了]。": "Sāihóng máfán [dǎdàn yìdiǎn|jiù búyào dǎ le].",
+   "请问头顶可以加装挂件扣/钥匙扣挂环吗？": "Qǐngwèn tóudǐng kěyǐ jiāzhuāng guàjiàn kòu / yàoshikòu guàhuán ma?",
+   "安装磁铁时麻烦确认一下磁极方向，确保能稳稳吸住！": "Ānzhuāng cítiě shí máfán quèrèn yíxià cíjí fāngxiàng, quèbǎo néng wěnwěn xīzhù!",
+   "刘海长度麻烦修剪调整一下，尽量不要遮住眼睛。": "Liúhǎi chángdù máfán xiūjiǎn tiáozhěng yíxià, jǐnliàng búyào zhēzhù yǎnjīng.",
+   "请问这个尺寸的娃娃[衣服|配件|衣服和配件]也可以一起定制吗？": "Qǐngwèn zhège chǐcùn de wáwá [yīfú|pèijiàn|yīfú hé pèijiàn] yě kěyǐ yìqǐ dìngzhì ma?",
+   "请问{days}天的制作工期是按工作日计算的吗？": "Qǐngwèn {days} tiān de zhìzuò gōngqī shì àn gōngzuòrì jìsuàn de ma?",
+   "请问现在做到哪一步了呢？（电绣/缝合/充棉）": "Qǐngwèn xiànzài zuòdào nǎ yí bù le ne? (diànxiù / fénghé / chōngmián)",
+   "请问大概什么时间能完工出货呢？": "Qǐngwèn dàgài shénme shíjiān néng wángōng chūhuò ne?",
+   "请问节假日放假期间工期怎么顺延计算呢？": "Qǐngwèn jiéjiàrì fàngjià qījiān gōngqī zěnme shùnyán jìsuàn ne?",
+   "不好意思打扰您，已经过了预计工期，麻烦帮忙查一下进度！": "Bùhǎoyìsī dǎrǎo nín, yǐjīng guò le yùjì gōngqī, máfán bāngmáng chá yíxià jìndù!",
+   "能告诉我一下延期大概是什么原因，以及新的预计完成时间吗？": "Néng gàosù wǒ yíxià yánqī dàgài shì shénme yuányīn, yǐjí xīn de yùjì wánchéng shíjiān ma?",
+   "这单比较急，请问方便帮我加急提前安排吗？如需加急费也请告诉我。": "Zhè dān bǐjiào jí, qǐngwèn fāngbiàn bāng wǒ jiājí tíqián ānpái ma? Rú xū jiājí fèi yě qǐng gàosù wǒ.",
+   "请问如果还没开始裁剪，可以稍微修改一下细节要求吗？": "Qǐngwèn rúguǒ hái méi kāishǐ cáijiǎn, kěyǐ shāowēi xiūgǎi yíxià xìjié yāoqiú ma?",
+   "请问下次大概什么时候可以更新进度照片给我呢？": "Qǐngwèn xiàcì dàgài shénme shíhòu kěyǐ gēngxīn jìndù zhàopiàn gěi wǒ ne?",
+   "不好意思一直催您，因为这边也在等消息确认，麻烦多费心啦！": "Bùhǎoyìsī yìzhí cuī nín, yīnwèi zhèbiān yě zài děng xiāoxī quèrèn, máfán duō fèixīn la!",
+   "请问做{qty}只{size}的话，一共报价是多少呢？": "Qǐngwèn zuò {qty} zhī {size} de huà, yígòng bàojià shì duōshǎo ne?",
+   "请问一次下单多只的话会有优惠价格吗？": "Qǐngwèn yícì xiàdān duō zhī de huà huì yǒu yōuhuì jiàgé ma?",
+   "请问定金、中款、尾款的付款比例是怎么安排的呢？": "Qǐngwèn dìngjīn, zhōngkuǎn, wěikuǎn de fùkuǎn bǐlì shì zěnme ānpái de ne?",
+   "已经付款完成啦，麻烦您查收确认！": "Yǐjīng fùkuǎn wánchéng la, máfán nín cháshōu quèrèn!",
+   "麻烦发一下尾款拍付链接，谢谢！": "Máfán fā yíxià wěikuǎn pāifù liànjiē, xièxiè!",
+   "请问支持[淘宝链接|支付宝]付款吗？": "Qǐngwèn zhīchí [táobǎo liànjiē|zhīfùbǎo] fùkuǎn ma?",
+   "麻烦说明一下这笔额外费用具体包含哪些项目呢？": "Máfán shuōmíng yíxià zhè bǐ éwài fèiyòng jùtǐ bāohán nǎxiē xiàngmù ne?",
+   "请问如果中途取消订单，定金的退还规则是怎么样的？": "Qǐngwèn rúguǒ zhōngtú qǔxiāo dìngdān, dìngjīn de tuìhuán guīzé shì zěnmeyàng de?",
+   "请问这个报价包含中国国内快递费了吗？": "Qǐngwèn zhège bàojià bāohán zhōngguó guónèi kuàidìfèi le ma?",
+   "方便发一张收款/订单明细截图给我留存对账吗？谢谢！": "Fāngbiàn fā yì zhāng shōukuǎn / dìngdān míngxì jiétú gěi wǒ liúcún duìzhàng ma? Xièxiè!",
+   "请帮我发到这个转运仓地址，谢谢！": "Qǐng bāng wǒ fādào zhège zhuǎnyùn cāng dìzhǐ, xièxiè!",
+   "填快递单时请务必写上收件人后面的转运仓编号/识别码！": "Tián kuàidì dān shí qǐng wùbì xiě shàng shōujiànrén hòumiàn de zhuǎnyùn cāng biānhào / shíbiémǎ!",
+   "发货后麻烦第一时间告诉我快递单号，谢谢！": "Fāhuò hòu máfán dìyī shíjiān gàosù wǒ kuàidì dān hào, xièxiè!",
+   "请问这几个订单可以一起合并发货吗？": "Qǐngwèn zhè jǐgè dìngdān kěyǐ yìqǐ hébìng fāhuò ma?",
+   "海外转运路途较远，麻烦做好防水和防压打包，谢谢！": "Hǎiwài zhuǎnyùn lùtú jiào yuǎn, máfán zuòhǎo fángshuǐ hé fángyā dǎbāo, xièxiè!",
+   "请不要使用真空压缩打包哦，怕娃娃压变形，谢谢！": "Qǐng búyào shǐyòng zhēnkōng yāsuō dǎbāo o, pà wáwá yā biànxíng, xièxiè!",
+   "打包发出前麻烦拍一张最终全套实物图确认，谢谢！": "Dǎbāo fāchū qián máfán pāi yì zhāng zuìzhōng quántào shíwùtú quèrèn, xièxiè!",
+   "物流信息好几天没更新了，麻烦帮忙联系快递核实一下！": "Wùliú xìnxī hǎo jǐtiān méi gēngxīn le, máfán bāngmáng liánxì kuàidì héshí yíxià!",
+   "收到的包裹少了配件（[耳朵|尾巴|衣服]），麻烦帮忙补发一下！": "Shōudào de bāoguǒ shǎo le pèijiàn ([ěrduǒ|wěiba|yīfú]), máfán bāngmáng bǔfā yíxià!",
+   "娃娃已经平安收到啦，实物非常可爱，谢谢你们！": "Wáwá yǐjīng píng'ān shōudào la, shíwù fēicháng kě'ài, xièxiè nǐmen!",
+   "收到发现[脸部|眼睛]明显不对称，麻烦帮忙看一下照片！": "Shōudào fāxiàn [liǎnbù|yǎnjīng] míngxiǎn bú duìchèn, máfán bāngmáng kàn yíxià zhàopiàn!",
+   "这里[绣花脱线|缝线开裂]了，请问怎么处理呢？": "Zhèlǐ [xiùhuā tuōxiàn|féngxiàn kāiliè] le, qǐngwèn zěnme chǔlǐ ne?",
+   "布料表面有明显[污渍|染色]瑕疵，麻烦确认一下照片。": "Bùliào biǎomiàn yǒu míngxiǎn [wūzì|rǎnsè] xiácī, máfán quèrèn yíxià zhàopiàn.",
+   "收到的布料颜色和当初确认的色号不一样，麻烦核对一下记录。": "Shōudào de bùliào yánsè hé dāngchū quèrèn de sèhào bù yíyàng, máfán héduì yíxià jìlù.",
+   "下单数量是{qty}只，但实际少收了，麻烦核实并补发！": "Xiàdān shùliàng shì {qty} zhī, dàn shíjì shǎoshōu le, máfán héshí bìng bǔfā!",
+   "这个瑕疵比较严重，请问可以安排重新制作吗？": "Zhège xiácī bǐjiào yánzhòng, qǐngwèn kěyǐ ānpái chóngxīn zhìzuò ma?",
+   "海外寄回不太方便，请问可以协商部分退款补偿吗？": "Hǎiwài jìhuí bú tài fāngbiàn, qǐngwèn kěyǐ xiéshāng bùfèn tuìkuǎn bǔcháng ma?",
+   "因为是制作/发错货的问题，退换运费希望能由贵方承担。": "Yīnwèi shì zhìzuò / fācuò huò de wèntí, tuìhuàn yùnfèi xīwàng néng yóu guìfāng chéngdān.",
+   "我把之前的聊天确认记录和实拍照片一起发给您对照。": "Wǒ bǎ zhīqián de liáotiān quèrèn jìlù hé shípāi zhàopiàn yìqǐ fā gěi nín duìzhào.",
+   "感谢您积极耐心地帮我解决，合作愉快！": "Gǎnxiè nín jījí nàixīn de bāng wǒ jiějué, hézuò yúkuài!",
+   "请问您的淘宝店和这个微信号是同一家娃厂吗？": "Qǐngwèn nín de táobǎo diàn hé zhège wēixìn hào shì tóng yījiā wáchǎng ma?",
+   "白色面料麻烦注意别透棉/透色，必要时加里布。": "Báisè miànliào máfán zhùyì bié tòu mián / tòusè, bìyào shí jiālǐ bù.",
+   "绣花密度麻烦再加密一点，不要露底布，谢谢！": "Xiùhuā mìdù máfán zài jiāmì yìdiǎn, búyào lù dǐbù, xièxiè!",
+   "方便告诉我一下您用的绣线色号吗？我想核对一下。": "Fāngbiàn gàosù wǒ yíxià nín yòng de xiù xiàn sèhào ma? Wǒ xiǎng héduì yíxià.",
+   "请问这张照片是揉脸之前还是揉脸之后的状态呢？": "Qǐngwèn zhè zhāng zhàopiàn shì róuliǎn zhīqián háishì róuliǎn zhīhòu de zhuàngtài ne?",
+   "裸娃侧面和背部的缝线麻烦收口整齐一点，尽量隐形。": "Luǒwá cèmiàn hé bèibù de féngxiàn máfán shōukǒu zhěngqí yìdiǎn, jǐnliàng yǐnxíng.",
+   "请问现在还有[打样|大货]档期（排单名额）吗？": "Qǐngwèn xiànzài háiyǒu [dǎyàng|dàhuò] dàngqī (páidān míng'é) ma?",
+   "请问以后复刻（再贩）的时候还需要重新付打样费吗？": "Qǐngwèn yǐhòu fùkè (zàifàn) de shíhòu hái xūyào chóngxīn fù dǎyàng fèi ma?",
+   "方便告诉我一下打包后的包裹重量和尺寸吗？我要报转运仓。": "Fāngbiàn gàosù wǒ yíxià dǎbāo hòu de bāoguǒ zhòngliàng hé chǐcùn ma? Wǒ yào bào zhuǎnyùn cāng.",
+   "收到发现线头比较多，麻烦帮忙说明怎么处理比较好。": "Shōudào fāxiàn xiàntóu bǐjiào duō, máfán bāngmáng shuōmíng zěnme chǔlǐ bǐjiào hǎo.",
+   "电子面皮": "Diànzi miànpí",
+   "面皮": "Miànpí",
+   "电绣图": "Diànxiùtú",
+   "打样": "Dǎyàng",
+   "一版样": "Yībǎnyàng",
+   "二版样": "Èrbǎnyàng",
+   "改版": "Gǎibǎn",
+   "定稿": "Dìnggǎo",
+   "大货": "Dàhuò",
+   "私生": "Sīshēng",
+   "复刻": "Fùkè",
+   "排单": "Páidān",
+   "工期": "Gōngqī",
+   "工作日": "Gōngzuòrì",
+   "自然日": "Zìrán rì",
+   "面料色号": "Miànliào sèhào",
+   "色卡": "Sèkǎ",
+   "1mm水晶超柔": "1mm shuǐjīng chāoróu",
+   "5mm毛绒": "5mm máoróng",
+   "兔毛": "Tùmáo",
+   "长毛": "Chángmáo",
+   "拼接": "Pīnjiē",
+   "里布": "Lǐbù",
+   "色差": "Sèchà",
+   "缺货": "Quēhuò",
+   "停产": "Tíngchǎn",
+   "定染": "Dìngrǎn",
+   "相近色": "Xiāngjìn sè",
+   "绣花": "Xiùhuā",
+   "绣线": "Xiùxiàn",
+   "眼眶绣花": "Yǎnkuàng xiùhuā",
+   "眼睛高光": "Yǎnjīng gāoguāng",
+   "绣花密度": "Xiùhuā mìdù",
+   "腮红": "Sāihóng",
+   "痣": "Zhì",
+   "口鼻区": "Kǒubíqū",
+   "贴布绣": "Tiēbù xiù",
+   "印花": "Yìnhuā",
+   "肉垫绣花": "Ròu diàn xiùhuā",
+   "线头": "Xiàntóu",
+   "裸娃": "Luǒwá",
+   "娃体": "Wátǐ",
+   "骨架": "Gǔjià",
+   "静音骨架": "Jìngyīn gǔjià",
+   "响骨": "Xiǎnggǔ",
+   "兽耳": "Shòu'ěr",
+   "皮筋耳": "Píjīn ěr",
+   "磁吸耳": "Cíxī ěr",
+   "磁吸尾": "Cíxīwěi",
+   "铁丝尾": "Tiěsī wěi",
+   "刘海 / 后发": "Liúhǎi / hòufà",
+   "炸毛发": "Zhà máofà",
+   "魔术贴": "Móshù tiē",
+   "充棉": "Chōngmián",
+   "缝合": "Fénghé",
+   "揉脸": "Róuliǎn",
+   "对称 / 不对称": "Duìchèn / bú duìchèn",
+   "瑕疵": "Xiácī",
+   "污渍 / 染色": "Wūzì / rǎnsè",
+   "打包": "Dǎbāo",
+   "真空压缩": "Zhēnkōng yāsuō",
+   "气泡膜": "Qìpàomó",
+   "定金": "Dìngjīn",
+   "尾款": "Wěikuǎn",
+   "起订量": "Qǐdìngliàng",
+   "转运仓": "Zhuǎnyùn cāng",
+   "发货": "Fāhuò",
+   "快递单号": "Kuàidì dān hào",
+   "合并发货": "Hébìng fāhuò",
+   "补发": "Bǔfā",
+   "部分退款": "Bùfèn tuìkuǎn",
+   "娃厂": "Wáchǎng"
+  };
+
   const PHRASE_CATS = ['전체', '★ 즐겨찾기', '내 상용구', '인사·첫문의', '도안·원단색상', '전자면피·자수', '샘플·1차/2차수정', '바디·옵션·부자재', '일정·대기·독촉', '결제·단가·견적', '배대지·포장·배송', '하자·교환·CS'];
   const GLOSSARY_CATS = ['전체', '제작·일정', '원단·색상', '얼굴·자수', '바디·부자재', '공정·품질', '결제·배송'];
 
@@ -1309,6 +1494,9 @@
 
   function renderPhrases() {
     const q = phraseSearch.value.trim().toLowerCase();
+    const pyBtn = document.getElementById('pyToggleBtn');
+    pyBtn.textContent = showPron ? '병음 ON' : '병음 OFF';
+    pyBtn.classList.toggle('on', showPron);
     resetSearchBtn.style.display = q ? 'inline-flex' : 'none';
 
     const all = [...customPhrases, ...BUILTIN_PHRASES];
@@ -1362,6 +1550,10 @@
       const paint = () => {
         ko.innerHTML = fill(item.ko, item.id, true);
         zh.innerHTML = fill(item.zh, item.id, true);
+        const py = !item.custom && PINYIN[item.zh];
+        if (showPron && py) {
+          zh.insertAdjacentHTML('beforeend', `<div class="p-py" lang="zh-Latn">${fill(py, item.id, true)}</div>`);
+        }
       };
       paint();
 
@@ -1470,6 +1662,11 @@
   });
 
   // Glossary
+  // 성조·공백 없이도 병음 검색 가능
+  function plain(x) {
+    return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s']/g, '') || '\u0000';
+  }
+
   function renderGlossaryCats() {
     glossaryCatStrip.innerHTML = '';
     GLOSSARY_CATS.forEach(cat => {
@@ -1494,6 +1691,7 @@
         return t.ko.toLowerCase().includes(q)
           || t.zh.toLowerCase().includes(q)
           || t.read.toLowerCase().includes(q)
+          || plain(PINYIN[t.zh] || '').includes(plain(q))
           || t.note.toLowerCase().includes(q);
       }
       return true;
@@ -1523,7 +1721,7 @@
         `</div>` +
         `<div class="g-right">` +
           `<div class="g-zh">${esc(t.zh)}</div>` +
-          (showPron ? `<div class="g-read">${esc(t.read)}</div>` : '') +
+          (showPron ? `<div class="g-read" lang="zh-Latn">${esc(PINYIN[t.zh] || '')}</div><div class="g-read">${esc(t.read)}</div>` : '') +
         `</div>`;
       card.addEventListener('click', async () => {
         const ok = await copyToClipboard(t.zh, t.ko);
@@ -1541,6 +1739,13 @@
   pronToggleBtn.addEventListener('click', () => {
     showPron = !showPron;
     localStorage.setItem(LS_PRON, showPron ? '1' : '0');
+    renderGlossary();
+    renderPhrases();
+  });
+  document.getElementById('pyToggleBtn').addEventListener('click', () => {
+    showPron = !showPron;
+    localStorage.setItem(LS_PRON, showPron ? '1' : '0');
+    renderPhrases();
     renderGlossary();
   });
 
