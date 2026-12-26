@@ -666,6 +666,14 @@
   }
   .p-py { font-size: 13px; line-height: 1.5; color: var(--ink-muted); margin-top: 4px; word-break: normal; }
   .p-py .var-hl { font-weight: 700; }
+  .lang-switch { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 3px; }
+  .lang-switch button {
+    appearance: none; border: 0; background: transparent; color: var(--ink-muted);
+    font: inherit; font-size: 12.5px; font-weight: 700; min-height: 36px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+  }
+  .lang-switch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); }
+  .hero-stats { align-items: center; }
+  html:lang(ja), html:lang(ja) body { word-break: normal; line-break: strict; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif; }
 </style>
 </head>
 <body>
@@ -676,6 +684,10 @@
       <p class="hero-sub">위챗·타오바오 공장 소통용 중국어 상용구 &amp; 용어장 · 탭 한 번으로 바로 복사</p>
     </div>
     <div class="hero-stats">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" lang="ko">한국어</button>
+        <button type="button" data-lang="ja" lang="ja">日本語</button>
+      </div>
       <span class="stat-pill" id="statPhrases">상용구 106개</span>
       <span class="stat-pill" id="statGlossary">용어 72개</span>
     </div>
@@ -1249,6 +1261,501 @@
    "娃厂": "Wáchǎng"
   };
 
+  // 일본어 지원
+  const JA_PHRASES = {
+   "p001": "こんにちは、ぬいぐるみの製作についてお問い合わせします",
+   "p002": "このデザインで{size}を{qty}体、製作できますか？",
+   "p003": "1体だけのサンプル製作もできますか？",
+   "p004": "最小ロット（MOQ）は何体ですか？",
+   "p005": "{size}の価格表を見せていただけますか？",
+   "p006": "最近作ったサンプルの実物写真を見せてください",
+   "p007": "注文しました。内容のご確認をお願いします",
+   "p008": "ご確認のうえ、お手すきの際にお返事ください",
+   "p009": "夜分遅くに失礼します",
+   "p010": "ありがとうございます、お疲れ様でした！",
+   "p011": "デザイン画と生地番号をお送りします",
+   "p012": "生地の色見本（カラーチップ）の写真を送ってください",
+   "p013": "[肌用|髪用|肌と髪用]の生地でおすすめはありますか？",
+   "p014": "体と顔は1mmのボア生地でお願いします",
+   "p015": "髪は[5mmの生地|うさぎ毛の生地]でお願いします",
+   "p016": "指定の生地が欠品なら、近い色を提案してください",
+   "p017": "近い色の生地を並べて撮った写真をお願いします",
+   "p018": "正面・背面・側面のデザイン画を追加でお送りします",
+   "p019": "前の耳の内側と後ろ耳の裏は色が違うのでご注意ください",
+   "p020": "左右非対称のデザインなので、反転しないようにしてください",
+   "p021": "お腹・口元・しっぽの先は白の切り替えです（番号はデザイン画に記載）",
+   "p022": "この模様は刺繍の代わりに[プリント|アップリケ]にできますか？",
+   "p023": "製作前に必ず刺繍データの画像を先に送ってください！",
+   "p024": "刺繍データの画像はいつ頃いただけますか？",
+   "p025": "刺繍データを確認しました。このまま進めてください",
+   "p026": "刺繍データの修正をお願いします（画像参照）",
+   "p027": "目をもう少し[大きく|小さく]してください",
+   "p028": "両目の間隔を少し[狭く|広く]してください",
+   "p029": "目のハイライトの位置と大きさを直してください",
+   "p030": "鼻と口を小さく、かわいらしく整えてください",
+   "p031": "目の上下のほくろの数と位置をもう一度確認してください",
+   "p032": "耳の内側の[ハート|模様]は刺繍で入れてください",
+   "p033": "刺繍糸の色をもっと[明るい|濃い]トーンに変えてください",
+   "p034": "実際に使う刺繍糸の色の写真も見せていただけますか？",
+   "p035": "サンプル完成写真（正面・側面・背面）を送ってください",
+   "p036": "上から撮った写真と短い動画も見せていただけますか？",
+   "p037": "色味の確認用に、自然光で1枚撮ってください",
+   "p038": "1回目のサンプルの修正点をまとめてお送りします",
+   "p039": "顔の刺繍がデザイン画と少し違います",
+   "p040": "顔をもう少しふっくら丸くしてください",
+   "p041": "両耳の位置と角度を少し調整してください",
+   "p042": "[腕|脚|手足]の長さをもう少し[短く|長く]してください",
+   "p043": "綿をもう少し[しっかり|柔らかめに]詰めてください",
+   "p044": "無料の修正は何回まで含まれますか？",
+   "p045": "この部分を追加で修正すると料金はいくらですか？",
+   "p046": "修正なし、このまま最終確定します！",
+   "p047": "この{size}の子に骨組みを入れてください",
+   "p048": "骨組みは音の鳴らない静音タイプでお願いします",
+   "p049": "耳は[ゴム|磁石]で着脱できるように作れますか？",
+   "p050": "しっぽは[磁石で着脱|ワイヤー入り]にしてください",
+   "p051": "足の裏に肉球の刺繍を追加してください",
+   "p052": "チークは[ごく薄く|なしに]してください",
+   "p053": "頭にキーホルダー用の金具を付けられますか？",
+   "p054": "磁石の向き（極性）を合わせて、しっかり付くようにしてください",
+   "p055": "前髪が目にかかりすぎないよう長さを調整してください",
+   "p056": "このサイズの[服|小物|服と小物]も一緒に製作できますか？",
+   "p057": "{days}日の製作期間は営業日計算ですか？",
+   "p058": "今どの工程まで進んでいるか教えていただけますか？",
+   "p059": "完成はいつ頃の予定ですか？",
+   "p060": "祝日・休業期間中の製作日程はどうなりますか？",
+   "p061": "予定日を過ぎていますので、進捗の確認をお願いします",
+   "p062": "遅れている理由と新しい完成予定日を教えてください",
+   "p063": "急ぎのため、日程を早めていただけませんか？",
+   "p064": "裁断前でしたら、細かい仕様を変更できますか？",
+   "p065": "次の途中経過の写真はいつ頃いただけるか教えてください",
+   "p066": "催促ばかりですみません。返事を待っている人がいまして",
+   "p067": "{size}を{qty}体の場合、総額の見積もりはいくらですか？",
+   "p068": "複数体まとめて注文すると割引はありますか？",
+   "p069": "手付金・中間金・残金の割合はどうなっていますか？",
+   "p070": "支払いが完了しました！ご確認をお願いします",
+   "p071": "残金の支払いリンクを送ってください",
+   "p072": "[タオバオ|アリペイ]で支払えますか？",
+   "p073": "追加料金は何の項目で発生したものですか？",
+   "p074": "途中でキャンセルした場合、手付金の返金規定はどうなりますか？",
+   "p075": "中国国内の送料が含まれた金額か確認してください",
+   "p076": "支払い明細（領収）のスクリーンショットをいただけますか？",
+   "p077": "この転送倉庫の住所に発送してください",
+   "p078": "伝票の受取人欄に、転送倉庫の識別番号を必ず記入してください",
+   "p079": "発送したら追跡番号を教えてください",
+   "p080": "これらの注文はまとめて発送できますか？",
+   "p081": "防水と緩衝の梱包をしっかりお願いします",
+   "p082": "圧縮梱包はしないでください（顔がつぶれます）",
+   "p083": "梱包する前に最終の出荷写真を1枚お願いします",
+   "p084": "追跡情報が止まっているので確認をお願いします",
+   "p085": "付属品（[耳|しっぽ|服]）が入っていませんでした。再発送をお願いします",
+   "p086": "無事に届きました！かわいく作ってくださりありがとうございます",
+   "p087": "[顔|目]の左右がかなり非対称です。ご確認ください",
+   "p088": "[刺繍がほつれた|縫い目が裂けた]箇所があります",
+   "p089": "生地に[汚れ|色移り]があります",
+   "p090": "注文した生地番号と違う色で作られています",
+   "p091": "注文した{qty}体のうち、一部が入っていません",
+   "p092": "不具合がひどいのですが、作り直しは可能ですか？",
+   "p093": "返送が難しい場合、一部返金でご相談できますか？",
+   "p094": "製作側のミスの場合、返品送料のご負担をお願いします",
+   "p095": "やり取りの記録と写真を一緒にお送りします",
+   "p096": "迅速に対応してくださり本当にありがとうございます",
+   "p097": "タオバオ店とこのWeChatアカウントは同じ工場ですか？",
+   "p098": "白い生地が透けないように裏地を付けてください",
+   "p099": "刺繍の密度をもう少し細かくしてください",
+   "p100": "使う刺繍糸の色番号を教えていただけますか？",
+   "p101": "この写真は顔の形を整える前ですか、後ですか？",
+   "p102": "素体の脇とお尻の縫い目をきれいに仕上げてください",
+   "p103": "[サンプル|量産]の製作枠はまだ空いていますか？",
+   "p104": "再販（復刻）のときもサンプル代は必要ですか？",
+   "p105": "梱包後の重さと箱のサイズを教えていただけますか？",
+   "p106": "糸くずが多いのですが、処理方法や対応を教えてください"
+  };
+  const JA_GLOSSARY = {
+   "电子面皮": [
+    "刺繍データ画像",
+    "実際に刺繍する前の顔刺繍のデジタル案"
+   ],
+   "面皮": [
+    "面皮（顔の生地）",
+    "刺繍を入れた顔のパーツ"
+   ],
+   "电绣图": [
+    "刺繍図（電子刺繍データ）",
+    "刺繍機に入力するデータ"
+   ],
+   "打样": [
+    "サンプル製作",
+    "デザイン画から最初の見本を作る工程"
+   ],
+   "一版样": [
+    "1回目のサンプル",
+    "略して一版"
+   ],
+   "二版样": [
+    "2回目のサンプル",
+    "修正後に作り直した見本"
+   ],
+   "改版": [
+    "サンプル修正",
+    "1回目は一改、2回目は二改"
+   ],
+   "定稿": [
+    "最終確定",
+    "これ以上修正せず確定する段階"
+   ],
+   "大货": [
+    "量産",
+    "共同購入などの本生産"
+   ],
+   "私生": [
+    "個人オーダー（1体製作）",
+    "自分用に1体だけ作る"
+   ],
+   "复刻": [
+    "復刻・再販",
+    "以前と同じデザインの再生産"
+   ],
+   "排单": [
+    "製作枠・順番",
+    "工場の製作待ちの列（档期＝日程）"
+   ],
+   "工期": [
+    "製作期間",
+    "例：30日の工期"
+   ],
+   "工作日": [
+    "営業日",
+    "週末と中国の祝日を除く日数"
+   ],
+   "自然日": [
+    "暦日",
+    "週末も含むカレンダー上の日数"
+   ],
+   "面料色号": [
+    "生地番号",
+    "デザイン画に書く色番号"
+   ],
+   "色卡": [
+    "生地の色見本",
+    "工場から送られる生地の一覧"
+   ],
+   "1mm水晶超柔": [
+    "1mmボア",
+    "顔と体に使う基本の短い毛"
+   ],
+   "5mm毛绒": [
+    "5mmの毛足の生地",
+    "主に髪や動物の体に使う"
+   ],
+   "兔毛": [
+    "うさぎ毛の生地",
+    "ふわふわで柔らかい長めの毛"
+   ],
+   "长毛": [
+    "長毛",
+    "ウィッグや爆発ヘア向け"
+   ],
+   "拼接": [
+    "切り替え（はぎ合わせ）",
+    "お腹・口元・しっぽ先の色分け"
+   ],
+   "里布": [
+    "裏地",
+    "白い生地の透け防止"
+   ],
+   "色差": [
+    "色差",
+    "画面と実物の色の違い"
+   ],
+   "缺货": [
+    "欠品",
+    "在庫がない"
+   ],
+   "停产": [
+    "生産終了",
+    "今後は作られない"
+   ],
+   "定染": [
+    "特注染色",
+    "希望の色に少量で染める"
+   ],
+   "相近色": [
+    "近似色",
+    "代わりの色を提案してもらうとき"
+   ],
+   "绣花": [
+    "刺繍",
+    "機械刺繍全般"
+   ],
+   "绣线": [
+    "刺繍糸",
+    "糸の色を変えるときの重要語"
+   ],
+   "眼眶绣花": [
+    "目の縁の刺繍",
+    "目の輪郭線の色"
+   ],
+   "眼睛高光": [
+    "目のハイライト",
+    "瞳の中の光の刺繍"
+   ],
+   "绣花密度": [
+    "刺繍の密度",
+    "下の生地が透けないように細かく"
+   ],
+   "腮红": [
+    "チーク",
+    "頬の赤み"
+   ],
+   "痣": [
+    "ほくろ",
+    "目の下や上の点など"
+   ],
+   "口鼻区": [
+    "口元（マズル）",
+    "動物の口周りの色分け"
+   ],
+   "贴布绣": [
+    "アップリケ",
+    "広い面の色分け"
+   ],
+   "印花": [
+    "プリント・熱転写",
+    "刺繍の代わりのグラデーション印刷"
+   ],
+   "肉垫绣花": [
+    "肉球の刺繍",
+    "足裏の肉球模様"
+   ],
+   "线头": [
+    "糸くず",
+    "仕上げ後に残った糸"
+   ],
+   "裸娃": [
+    "素体",
+    "服を着ていない本体"
+   ],
+   "娃体": [
+    "ぬいの体（胴体）",
+    "胴体の型紙の比率"
+   ],
+   "骨架": [
+    "骨組み",
+    "ポーズを付けるための芯"
+   ],
+   "静音骨架": [
+    "静音骨組み",
+    "曲げても音がしない"
+   ],
+   "响骨": [
+    "音の鳴る骨組み",
+    "曲げるとカチッと鳴る"
+   ],
+   "兽耳": [
+    "けも耳",
+    "きつね・猫・犬などの耳"
+   ],
+   "皮筋耳": [
+    "ゴム付きの耳",
+    "頭にかける着脱式"
+   ],
+   "磁吸耳": [
+    "磁石の耳",
+    "磁石で着脱"
+   ],
+   "磁吸尾": [
+    "磁石のしっぽ",
+    "磁石で着脱"
+   ],
+   "铁丝尾": [
+    "ワイヤー入りしっぽ",
+    "曲げて形を付けられる"
+   ],
+   "刘海 / 后发": [
+    "前髪／後ろ髪",
+    "髪の型紙の区分"
+   ],
+   "炸毛发": [
+    "爆発ヘア・ウィッグ",
+    "とかして整える長い毛"
+   ],
+   "魔术贴": [
+    "面ファスナー",
+    "小物や服の取り付け用"
+   ],
+   "充棉": [
+    "綿詰め",
+    "しっかり詰める：充棉饱满"
+   ],
+   "缝合": [
+    "縫製",
+    "縫い目：缝线"
+   ],
+   "揉脸": [
+    "顔もみ（形の調整）",
+    "手で綿の形を整える"
+   ],
+   "对称 / 不对称": [
+    "対称／非対称",
+    "目や耳の高さの確認に使う"
+   ],
+   "瑕疵": [
+    "不良・不具合",
+    "製作ミスや汚れを含む"
+   ],
+   "污渍 / 染色": [
+    "汚れ／色移り",
+    "しみや色にじみ"
+   ],
+   "打包": [
+    "梱包",
+    "防水・緩衝：防水防压"
+   ],
+   "真空压缩": [
+    "圧縮梱包",
+    "顔がつぶれるので避ける"
+   ],
+   "气泡膜": [
+    "気泡緩衝材（プチプチ）",
+    "緩衝材を頼むとき"
+   ],
+   "定金": [
+    "手付金",
+    "中間金は中款"
+   ],
+   "尾款": [
+    "残金",
+    "完成後の最後の支払い"
+   ],
+   "起订量": [
+    "最小ロット",
+    "MOQ"
+   ],
+   "转运仓": [
+    "転送倉庫",
+    "中国国内の代行倉庫"
+   ],
+   "发货": [
+    "出荷・発送",
+    "出荷遅延：延期发货"
+   ],
+   "快递单号": [
+    "追跡番号",
+    "中国国内の宅配の伝票番号"
+   ],
+   "合并发货": [
+    "同梱（まとめ発送）",
+    "複数の注文をまとめて送る"
+   ],
+   "补发": [
+    "再発送・不足分の発送",
+    "足りない部品や子を追加で送る"
+   ],
+   "部分退款": [
+    "一部返金",
+    "不良の補償を相談するとき"
+   ],
+   "娃厂": [
+    "ぬい工場",
+    "中国のコミュニティでの略称"
+   ]
+  };
+  const JA_TEXT = {
+   "전체": "すべて",
+   "★ 즐겨찾기": "★ お気に入り",
+   "내 상용구": "マイ定型文",
+   "인사·첫문의": "あいさつ・問い合わせ",
+   "도안·원단색상": "デザイン・生地色",
+   "전자면피·자수": "刺繍データ・刺繍",
+   "샘플·1차/2차수정": "サンプル・修正",
+   "바디·옵션·부자재": "体・オプション",
+   "일정·대기·독촉": "日程・進捗確認",
+   "결제·단가·견적": "支払い・見積もり",
+   "배대지·포장·배송": "転送・梱包・配送",
+   "하자·교환·CS": "不良・交換・対応",
+   "제작·일정": "製作・日程",
+   "원단·색상": "生地・色",
+   "얼굴·자수": "顔・刺繍",
+   "바디·부자재": "体・パーツ",
+   "공정·품질": "工程・品質",
+   "결제·배송": "支払い・配送",
+   "중국어 복사": "中国語をコピー",
+   "복사됨 ✓": "コピーしました ✓",
+   "중국어가 복사됐어요!": "中国語をコピーしました！",
+   "즐겨찾기 해제": "お気に入り解除",
+   "즐겨찾기 추가": "お気に入りに追加",
+   "상용구 삭제": "定型文を削除",
+   "내 상용구를 삭제했어요": "定型文を削除しました",
+   "검색 결과가 없어요. 다른 단어로 찾아보세요.": "見つかりません。別の言葉で検索してください。",
+   "찾는 용어가 없어요. 다른 키워드로 검색해 보세요.": "用語が見つかりません。別のキーワードをお試しください。",
+   "병음 ON": "ピンイン ON",
+   "병음 OFF": "ピンイン OFF",
+   "발음 보기 ON": "発音表示 ON",
+   "발음 보기 OFF": "発音表示 OFF",
+   "한국어 설명과 중국어 문장을 모두 입력해 주세요.": "日本語の説明と中国語の文を両方入力してください。",
+   "내 상용구 버튼을 저장했어요!": "定型文を保存しました！",
+   "백업 파일을 저장했어요!": "バックアップを保存しました！",
+   "백업을 불러왔어요!": "バックアップを読み込みました！",
+   "백업 파일 형식을 확인해 주세요": "ファイル形式を確認してください",
+   "내 상용구와 즐겨찾기를 초기화했어요": "定型文とお気に入りを初期化しました"
+  };
+  const JA_HTML = {
+   ".hero-title": "ぬい工場コミュニケーション",
+   ".hero-sub": "WeChat・タオバオの工場向け中国語の定型文と用語集・タップでコピー",
+   "[data-tab=phrases]": "定型文",
+   "[data-tab=glossary]": "用語集",
+   "[data-tab=tools]": "翻訳・保存",
+   ".vars-title": "自動入力（任意）",
+   ".vars-hint": "変更すると文に反映されます",
+   "label[for=varSize]": "サイズ",
+   "label[for=varQty]": "数量",
+   "label[for=varDays]": "製作日数",
+   "#openAddBtn": "+ 追加",
+   "#resetSearchBtn": "検索を消す",
+   "#panel-tools .card:nth-child(1) .section-title": "定型文にない文をすばやく翻訳",
+   "#panel-tools .card:nth-child(1) .desc": "PapagoやGoogle翻訳を開いて翻訳できます。重要な用語は用語集の中国語を先に貼り付けると正確になります。",
+   "label[for=freeText]": "翻訳する日本語または中国語",
+   "#openPapagoKoZh": "Papago 日→中",
+   "#openGoogleKoZh": "Google 日→中",
+   "#openPapagoZhKo": "Papago 中→日",
+   "#openGoogleZhKo": "Google 中→日",
+   "#panel-tools .card:nth-child(2) .section-title": "定型文・お気に入りのバックアップ",
+   "#panel-tools .card:nth-child(2) .desc": "保存内容はこの端末のブラウザに残ります。機種変更や共有の際はファイルで書き出し・読み込みができます。",
+   "#exportBtn": "バックアップ保存（JSON）",
+   "#resetDataBtn": "定型文・お気に入りを初期化",
+   "#panel-tools .card:nth-child(3) .section-title": "工場とのやり取りのコツ",
+   ".tip-list": "<li><b>製作期間30日</b>が<b>暦日（自然日）</b>か<b>営業日（工作日）</b>か、先に必ず確認しましょう。</li><li><b>刺繍データ画像（电子面皮）</b>は刺繍を始める前に必ず受け取って確認しましょう。</li><li>修正は文章だけでなく、<b>写真に丸や矢印</b>を描いて送ると早く伝わります。</li><li>ブラウザの<b>「ホーム画面に追加」</b>を使うとアプリのように開けます。</li>",
+   "footer": "ぬい（棉花娃娃）工場とのやり取り用Webアプリ・サーバー送信なし<br>工場によって表現が異なる場合があるので、参考としてご利用ください。",
+   "#addTitle": "定型文を追加",
+   "#closeAddBtn": "閉じる",
+   "label[for=newKo]": "日本語の説明（ボタン名）",
+   "label[for=newZh]": "コピーする中国語の文",
+   "#addModal .desc": "<b>{size}</b>、<b>{qty}</b>、<b>{days}</b>を書くと上の入力値が入ります。<br><b>[5mm毛绒|兔毛]</b>のように書くと選択ボタンになります。",
+   "#saveCustomBtn": "定型文を保存",
+   "#copyTitle": "長押しでコピーしてください",
+   "#closeCopyBtn": "閉じる",
+   "#copyModal .desc:last-child": "全選択されているので、長押しして「コピー」を押してください。",
+   "#resetTitle": "保存データを削除しますか？",
+   "#closeResetBtn": "キャンセル",
+   "#resetModal .desc": "追加した定型文とお気に入り（★）がすべて削除されます。基本の定型文と用語集は残ります。",
+   "#cancelResetBtn": "そのままにする",
+   "#confirmResetBtn": "初期化"
+  };
+  const JA_ATTR = {
+   "#phraseSearch": "定型文を検索（例：刺繍、送料、返金）",
+   "#glossarySearch": "日本語・中国語・ピンインで検索",
+   "#freeText": "例：前髪は5mmの生地で、左耳の内側のハートは刺繍でお願いします。",
+   "#newKo": "例：50cmの子の耳の配色を再確認してください",
+   "#newZh": "例：麻烦再确认一下这只50cm娃娃的耳朵配色，谢谢！"
+  };
+
+  const LS_LANG = 'cd_lang_v1';
+  let lang = localStorage.getItem(LS_LANG) || (/^ja/i.test(navigator.language) ? 'ja' : 'ko');
+  const isJa = () => lang === 'ja';
+  const tr = x => isJa() ? (JA_TEXT[x] || x) : x;
+  const titleOf = item => isJa() && !item.custom ? JA_PHRASES[item.id] : item.ko;
+  const termOf = t => isJa() ? JA_GLOSSARY[t.zh] : [t.ko, t.note];
+
   const PHRASE_CATS = ['전체', '★ 즐겨찾기', '내 상용구', '인사·첫문의', '도안·원단색상', '전자면피·자수', '샘플·1차/2차수정', '바디·옵션·부자재', '일정·대기·독촉', '결제·단가·견적', '배대지·포장·배송', '하자·교환·CS'];
   const GLOSSARY_CATS = ['전체', '제작·일정', '원단·색상', '얼굴·자수', '바디·부자재', '공정·품질', '결제·배송'];
 
@@ -1437,8 +1944,9 @@
 
   // Update stats
   function updateStats() {
-    statPhrases.textContent = `상용구 ${BUILTIN_PHRASES.length + customPhrases.length}개`;
-    statGlossary.textContent = `용어 ${GLOSSARY_TERMS.length}개`;
+    const n = BUILTIN_PHRASES.length + customPhrases.length;
+    statPhrases.textContent = isJa() ? `定型文 ${n}件` : `상용구 ${n}개`;
+    statGlossary.textContent = isJa() ? `用語 ${GLOSSARY_TERMS.length}件` : `용어 ${GLOSSARY_TERMS.length}개`;
   }
 
   // Tabs
@@ -1477,11 +1985,11 @@
         + (cat === '★ 즐겨찾기' ? ' star-chip' : '')
         + (currentPhraseCat === cat ? ' active' : '');
       if (cat === '★ 즐겨찾기' && favSet.size) {
-        chip.textContent = `★ 즐겨찾기 ${favSet.size}`;
+        chip.textContent = `${tr(cat)} ${favSet.size}`;
       } else if (cat === '내 상용구' && customPhrases.length) {
-        chip.textContent = `내 상용구 ${customPhrases.length}`;
+        chip.textContent = `${tr(cat)} ${customPhrases.length}`;
       } else {
-        chip.textContent = cat;
+        chip.textContent = tr(cat);
       }
       chip.addEventListener('click', () => {
         currentPhraseCat = cat;
@@ -1495,7 +2003,7 @@
   function renderPhrases() {
     const q = phraseSearch.value.trim().toLowerCase();
     const pyBtn = document.getElementById('pyToggleBtn');
-    pyBtn.textContent = showPron ? '병음 ON' : '병음 OFF';
+    pyBtn.textContent = tr(showPron ? '병음 ON' : '병음 OFF');
     pyBtn.classList.toggle('on', showPron);
     resetSearchBtn.style.display = q ? 'inline-flex' : 'none';
 
@@ -1507,25 +2015,27 @@
 
       if (q) {
         // 선택하지 않은 항목도 검색되도록 원문까지 포함
-        const koFull = (fill(item.ko, item.id) + ' ' + item.ko).toLowerCase();
+        const koFull = (fill(titleOf(item), item.id) + ' ' + titleOf(item)).toLowerCase();
         const zhFull = (fill(item.zh, item.id) + ' ' + item.zh).toLowerCase();
-        return koFull.includes(q) || zhFull.includes(q) || item.cat.toLowerCase().includes(q);
+        return koFull.includes(q) || zhFull.includes(q) || tr(item.cat).toLowerCase().includes(q);
       }
       return true;
     });
 
-    phraseCountText.textContent = `${currentPhraseCat} ${filtered.length}개 · 빨간 부분은 바꿀 수 있어요`;
+    phraseCountText.textContent = isJa()
+      ? `${tr(currentPhraseCat)} ${filtered.length}件・赤い部分は変更できます`
+      : `${currentPhraseCat} ${filtered.length}개 · 빨간 부분은 바꿀 수 있어요`;
     phraseGrid.innerHTML = '';
 
     if (!filtered.length) {
       const empty = document.createElement('div');
       empty.className = 'empty-box';
       if (currentPhraseCat === '★ 즐겨찾기') {
-        empty.innerHTML = '아직 별표(☆) 누른 상용구가 없어요.<br>자주 쓰는 문장 오른쪽 별표를 눌러 모아 두세요!';
+        empty.innerHTML = isJa() ? 'お気に入りはまだありません。<br>よく使う文の☆を押して追加しましょう。' : '아직 별표(☆) 누른 상용구가 없어요.<br>자주 쓰는 문장 오른쪽 별표를 눌러 모아 두세요!';
       } else if (currentPhraseCat === '내 상용구') {
-        empty.innerHTML = '아직 추가한 상용구가 없어요.<br>위 <b>+ 추가</b> 버튼으로 내 공장용 문장을 만들어 보세요!';
+        empty.innerHTML = isJa() ? '追加した定型文はまだありません。<br><b>+ 追加</b>ボタンで作成できます。' : '아직 추가한 상용구가 없어요.<br>위 <b>+ 추가</b> 버튼으로 내 공장용 문장을 만들어 보세요!';
       } else {
-        empty.textContent = '검색 결과가 없어요. 다른 단어로 찾아보세요.';
+        empty.textContent = tr('검색 결과가 없어요. 다른 단어로 찾아보세요.');
       }
       phraseGrid.appendChild(empty);
       return;
@@ -1537,7 +2047,7 @@
 
       const top = document.createElement('div');
       top.className = 'p-top';
-      top.innerHTML = `<span class="p-cat">${esc(item.cat)}</span>`;
+      top.innerHTML = `<span class="p-cat">${esc(tr(item.cat))}</span>`;
       const tools = document.createElement('div');
       tools.className = 'p-tools';
       top.appendChild(tools);
@@ -1548,7 +2058,7 @@
       zh.className = 'p-zh';
       zh.lang = 'zh-CN';
       const paint = () => {
-        ko.innerHTML = fill(item.ko, item.id, true);
+        ko.innerHTML = fill(titleOf(item), item.id, true);
         zh.innerHTML = fill(item.zh, item.id, true);
         const py = !item.custom && PINYIN[item.zh];
         if (showPron && py) {
@@ -1560,12 +2070,12 @@
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
       copyBtn.className = 'copy-btn';
-      copyBtn.textContent = '중국어 복사';
+      copyBtn.textContent = tr('중국어 복사');
 
       card.append(top, ko, zh);
 
       const zhGroups = optGroups(item.zh);
-      const koGroups = optGroups(item.ko);
+      const koGroups = optGroups(titleOf(item));
       zhGroups.forEach((list, gi) => {
         const row = document.createElement('div');
         row.className = 'opt-row';
@@ -1601,7 +2111,7 @@
       starBtn.type = 'button';
       const isFav = favSet.has(item.id);
       starBtn.className = 'icon-act' + (isFav ? ' starred' : '');
-      starBtn.setAttribute('aria-label', isFav ? '즐겨찾기 해제' : '즐겨찾기 추가');
+      starBtn.setAttribute('aria-label', tr(isFav ? '즐겨찾기 해제' : '즐겨찾기 추가'));
       starBtn.textContent = isFav ? '★' : '☆';
       starBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1613,14 +2123,14 @@
       });
 
       const doCopy = async () => {
-        const ok = await copyToClipboard(fill(item.zh, item.id), fill(item.ko, item.id));
+        const ok = await copyToClipboard(fill(item.zh, item.id), fill(titleOf(item), item.id));
         if (ok) {
           card.classList.add('flash');
-          copyBtn.textContent = '복사됨 ✓';
-          showToast('중국어가 복사됐어요!');
+          copyBtn.textContent = tr('복사됨 ✓');
+          showToast(tr('중국어가 복사됐어요!'));
           setTimeout(() => {
             card.classList.remove('flash');
-            copyBtn.textContent = '중국어 복사';
+            copyBtn.textContent = tr('중국어 복사');
           }, 1250);
         }
       };
@@ -1635,7 +2145,7 @@
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'icon-act del';
-        delBtn.setAttribute('aria-label', '상용구 삭제');
+        delBtn.setAttribute('aria-label', tr('상용구 삭제'));
         delBtn.textContent = '✕';
         delBtn.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -1646,7 +2156,7 @@
           updateStats();
           renderPhraseCats();
           renderPhrases();
-          showToast('내 상용구를 삭제했어요');
+          showToast(tr('내 상용구를 삭제했어요'));
         });
         tools.appendChild(delBtn);
       }
@@ -1673,7 +2183,7 @@
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'cat-chip' + (currentGlossaryCat === cat ? ' active' : '');
-      chip.textContent = cat;
+      chip.textContent = tr(cat);
       chip.addEventListener('click', () => {
         currentGlossaryCat = cat;
         renderGlossaryCats();
@@ -1688,24 +2198,25 @@
     const filtered = GLOSSARY_TERMS.filter(t => {
       if (currentGlossaryCat !== '전체' && t.cat !== currentGlossaryCat) return false;
       if (q) {
-        return t.ko.toLowerCase().includes(q)
+        return termOf(t).join(' ').toLowerCase().includes(q)
           || t.zh.toLowerCase().includes(q)
-          || t.read.toLowerCase().includes(q)
-          || plain(PINYIN[t.zh] || '').includes(plain(q))
-          || t.note.toLowerCase().includes(q);
+          || (!isJa() && t.read.toLowerCase().includes(q))
+          || plain(PINYIN[t.zh] || '').includes(plain(q));
       }
       return true;
     });
 
-    glossaryCountText.textContent = `${currentGlossaryCat} ${filtered.length}개 · 누르면 중국어 용어만 복사`;
-    pronToggleBtn.textContent = showPron ? '발음 보기 ON' : '발음 보기 OFF';
+    glossaryCountText.textContent = isJa()
+      ? `${tr(currentGlossaryCat)} ${filtered.length}件・タップで中国語をコピー`
+      : `${currentGlossaryCat} ${filtered.length}개 · 누르면 중국어 용어만 복사`;
+    pronToggleBtn.textContent = tr(showPron ? '발음 보기 ON' : '발음 보기 OFF');
     pronToggleBtn.classList.toggle('on', showPron);
 
     glossaryGrid.innerHTML = '';
     if (!filtered.length) {
       const empty = document.createElement('div');
       empty.className = 'empty-box';
-      empty.textContent = '찾는 용어가 없어요. 다른 키워드로 검색해 보세요.';
+      empty.textContent = tr('찾는 용어가 없어요. 다른 키워드로 검색해 보세요.');
       glossaryGrid.appendChild(empty);
       return;
     }
@@ -1716,18 +2227,18 @@
       card.className = 'g-card';
       card.innerHTML =
         `<div class="g-left">` +
-          `<div class="g-ko">${esc(t.ko)}</div>` +
-          `<div class="g-note">${esc(t.note)}</div>` +
+          `<div class="g-ko">${esc(termOf(t)[0])}</div>` +
+          `<div class="g-note">${esc(termOf(t)[1])}</div>` +
         `</div>` +
         `<div class="g-right">` +
           `<div class="g-zh">${esc(t.zh)}</div>` +
-          (showPron ? `<div class="g-read" lang="zh-Latn">${esc(PINYIN[t.zh] || '')}</div><div class="g-read">${esc(t.read)}</div>` : '') +
+          (showPron ? `<div class="g-read" lang="zh-Latn">${esc(PINYIN[t.zh] || '')}</div>${isJa() ? '' : `<div class="g-read">${esc(t.read)}</div>`}` : '') +
         `</div>`;
       card.addEventListener('click', async () => {
-        const ok = await copyToClipboard(t.zh, t.ko);
+        const ok = await copyToClipboard(t.zh, termOf(t)[0]);
         if (ok) {
           card.classList.add('flash');
-          showToast(`'${t.zh}' 복사됐어요!`);
+          showToast(isJa() ? `「${t.zh}」をコピーしました` : `'${t.zh}' 복사됐어요!`);
           setTimeout(() => card.classList.remove('flash'), 1000);
         }
       });
@@ -1755,19 +2266,19 @@
   }
   openPapagoKoZh.addEventListener('click', () => {
     const q = encodeURIComponent(freeText.value.trim());
-    openExternal(`https://papago.naver.com/?sk=ko&tk=zh-CN&st=${q}`);
+    openExternal(`https://papago.naver.com/?sk=${lang}&tk=zh-CN&st=${q}`);
   });
   openGoogleKoZh.addEventListener('click', () => {
     const q = encodeURIComponent(freeText.value.trim());
-    openExternal(`https://translate.google.com/?sl=ko&tl=zh-CN&text=${q}&op=translate`);
+    openExternal(`https://translate.google.com/?sl=${lang}&tl=zh-CN&text=${q}&op=translate`);
   });
   openPapagoZhKo.addEventListener('click', () => {
     const q = encodeURIComponent(freeText.value.trim());
-    openExternal(`https://papago.naver.com/?sk=zh-CN&tk=ko&st=${q}`);
+    openExternal(`https://papago.naver.com/?sk=zh-CN&tk=${lang}&st=${q}`);
   });
   openGoogleZhKo.addEventListener('click', () => {
     const q = encodeURIComponent(freeText.value.trim());
-    openExternal(`https://translate.google.com/?sl=zh-CN&tl=ko&text=${q}&op=translate`);
+    openExternal(`https://translate.google.com/?sl=zh-CN&tl=${lang}&text=${q}&op=translate`);
   });
 
   // Add Custom Phrase Modal
@@ -1785,7 +2296,7 @@
     const ko = newKo.value.trim();
     const zh = newZh.value.trim();
     if (!ko || !zh) {
-      addErr.textContent = '한국어 설명과 중국어 문장을 모두 입력해 주세요.';
+      addErr.textContent = tr('한국어 설명과 중국어 문장을 모두 입력해 주세요.');
       addErr.style.display = 'block';
       return;
     }
@@ -1797,7 +2308,7 @@
     renderPhraseCats();
     renderPhrases();
     addModal.classList.remove('open');
-    showToast('내 상용구 버튼을 저장했어요!');
+    showToast(tr('내 상용구 버튼을 저장했어요!'));
   });
 
   // Copy fallback modal
@@ -1824,7 +2335,7 @@
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showToast('백업 파일을 저장했어요!');
+    showToast(tr('백업 파일을 저장했어요!'));
   });
 
   importInput.addEventListener('change', (e) => {
@@ -1857,9 +2368,9 @@
         updateStats();
         renderPhraseCats();
         renderPhrases();
-        showToast('백업을 불러왔어요!');
+        showToast(tr('백업을 불러왔어요!'));
       } catch (_) {
-        showToast('백업 파일 형식을 확인해 주세요');
+        showToast(tr('백업 파일 형식을 확인해 주세요'));
       }
       importInput.value = '';
     };
@@ -1882,15 +2393,44 @@
     renderPhraseCats();
     renderPhrases();
     resetModal.classList.remove('open');
-    showToast('내 상용구와 즐겨찾기를 초기화했어요');
+    showToast(tr('내 상용구와 즐겨찾기를 초기화했어요'));
   });
 
+  // Language
+  const koOriginal = new Map();
+  const koTitle = document.title;
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.title = isJa() ? 'ぬい工場コミュニケーション・定型文と用語集' : koTitle;
+    Object.entries(JA_HTML).forEach(([sel, ja]) => {
+      const el = document.querySelector(sel);
+      if (!koOriginal.has(sel)) koOriginal.set(sel, el.innerHTML);
+      el.innerHTML = isJa() ? ja : koOriginal.get(sel);
+    });
+    Object.entries(JA_ATTR).forEach(([sel, ja]) => {
+      const el = document.querySelector(sel);
+      if (!koOriginal.has('@' + sel)) koOriginal.set('@' + sel, el.placeholder);
+      el.placeholder = isJa() ? ja : koOriginal.get('@' + sel);
+    });
+    // 파일 입력을 감싼 라벨은 글자만 교체
+    importInput.parentElement.firstChild.textContent = isJa() ? 'バックアップ読み込み' : '백업 불러오기';
+    document.querySelectorAll('[data-lang]').forEach(b => {
+      b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+    });
+    updateStats();
+    renderPhraseCats();
+    renderPhrases();
+    renderGlossaryCats();
+    renderGlossary();
+  }
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+    lang = b.dataset.lang;
+    localStorage.setItem(LS_LANG, lang);
+    applyLang();
+  }));
+
   // Init
-  updateStats();
-  renderPhraseCats();
-  renderPhrases();
-  renderGlossaryCats();
-  renderGlossary();
+  applyLang();
 })();
 </script>
 </body>
